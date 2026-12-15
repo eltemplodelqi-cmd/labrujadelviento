@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot interactivo | La Bruja del Viento</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#304b39,#101d17 80%);
+ color:#f7f2e8;
+ font-family:Georgia,serif;
+ text-align:center;
+ min-height:100vh;
+ padding:25px 15px;
+}
+h1{color:#dfc184;font-size:clamp(30px,6vw,48px)}
+h2{color:#dfc184}
+p{line-height:1.6}
+.tablero{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+ max-width:900px;
+ margin:35px auto;
+}
+.carta{
+ width:125px;
+ height:205px;
+ perspective:1000px;
+ border:0;
+ padding:0;
+ background:none;
+ cursor:pointer;
+ font-family:inherit;
+}
+.interior{
+ position:relative;
+ width:100%;
+ height:100%;
+ transition:transform .8s;
+ transform-style:preserve-3d;
+}
+.girada .interior{
+ transform:rotateY(180deg);
+}
+.dorso,.frente{
+ position:absolute;
+ inset:0;
+ border:2px solid #c6a66b;
+ border-radius:12px;
+ backface-visibility:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 5px 15px #0006;
+}
+.dorso{
+ background:repeating-linear-gradient(45deg,#20382c,#20382c 10px,#294535 11px,#20382c 12px);
+ color:#dfc184;
+ font-size:42px;
+}
+.dorso small{
+ font-size:12px;
+ margin-top:15px;
+}
+.frente{
+ background:#f7f2e8;
+ color:#20382c;
+ transform:rotateY(180deg);
+ padding:10px;
+}
+.simbolo{font-size:45px}
+.nombre{font-size:17px;margin-top:12px}
+.carta:hover:not(:disabled){
+ filter:brightness(1.2);
+}
+.carta:disabled{cursor:default}
+.resultado{
+ max-width:650px;
+ margin:25px auto;
+ padding:25px;
+ border:1px solid #c6a66b;
+ border-radius:15px;
+ background:#20382c;
+}
+.boton{
+ display:inline-block;
+ padding:13px 22px;
+ margin:10px;
+ border:1px solid #c6a66b;
+ border-radius:25px;
+ background:#c6a66b;
+ color:#14251d;
+ text-decoration:none;
+ font-family:inherit;
+ font-size:16px;
+ cursor:pointer;
+}
+.nota{font-size:13px;opacity:.75}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<p>☾ ✦ ☽</p>
+<h1>La Bruja del Viento</h1>
+<h2>Tu carta del día</h2>
+
+<p>Respira profundamente, conecta contigo<br>
+y elige la carta que más llame tu atención.</p>
+
+<div class="tablero" id="tablero"></div>
+
+<div id="resultado" class="resultado" hidden>
+<h2 id="titulo"></h2>
+<p id="mensaje"></p>
+<p id="consejo"></p>
+<button class="boton" onclick="iniciar()">
+Barajar de nuevo
+</button>
+</div>
+
+<p>¿Quieres profundizar en tu lectura?</p>
+
+<a class="boton" href="https://wa.me/34673790307?text=Hola%2C%20Alejandra.%20Quiero%20una%20consulta%20personal%20de%20tarot.">
+Consultar con Alejandra
+</a>
+
+<a class="boton" href="index.html">
+Volver a la web
+</a>
+
+<p class="nota">
+Lectura simbólica para la reflexión personal.
+No predice acontecimientos con certeza.
+</p>
+
+<script>
+const mayores=[
+["El Loco","🦋","Nuevos comienzos y libertad.","Atrévete a explorar nuevas posibilidades."],
+["El Mago","✨","Iniciativa y creatividad.","Confía en tus capacidades."],
+["La Sacerdotisa","🌙","Intuición y conocimiento interior.","Escucha tu voz interior."],
+["La Emperatriz","🌹","Creatividad y cuidado.","Nutre aquello que deseas ver crecer."],
+["El Emperador","👑","Estabilidad y estructura.","Establece límites y prioridades."],
+["El Sumo Sacerdote","🗝️","Aprendizaje y valores.","Reflexiona sobre tus creencias."],
+["Los Enamorados","💞","Elecciones y vínculos.","Decide en coherencia con tus valores."],
+["El Carro","🏇","Voluntad y determinación.","Avanza con un propósito claro."],
+["La Fuerza","🦁","Paciencia y fortaleza interior.","Actúa con serenidad."],
+["El Ermitaño","🏮","Introspección y sabiduría.","Dedica tiempo a escucharte."],
+["La Rueda de la Fortuna","☸","Cambios y ciclos.","Acepta que no todo depende de ti."],
+["La Justicia","⚖️","Equilibrio y responsabilidad.","Valora los hechos antes de decidir."],
+["El Colgado","🍃","Pausa y perspectiva.","Observa la situación desde otro ángulo."],
+["La Muerte","🦋","Transformación y cierre de ciclos.","Deja espacio para lo nuevo."],
+["La Templanza","🏺","Armonía y moderación.","Busca el equilibrio."],
+["El Diablo","🔥","Apegos y limitaciones.","Identifica aquello que limita tu libertad."],
+["La Torre","⚡","Cambios y revisión de estructuras.","Reconsidera lo que ya no funciona."],
+["La Estrella","⭐","Esperanza e inspiración.","Cultiva aquello que te ilusiona."],
+["La Luna","🌕","Emociones e incertidumbre.","No confundas tus temores con certezas."],
+["El Sol","☀️","Claridad y vitalidad.","Disfruta de las pequeñas alegrías."],
+["El Juicio","🕊️","Renovación y reflexión.","Aprende de tus experiencias."],
+["El Mundo","🌍","Integración y culminación.","Reconoce todo lo que has conseguido."]
+];
+
+function barajar(lista){
+ const copia=[...lista];
+ for(let i=copia.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+ return copia;
+}
+
+function iniciar(){
+ const tablero=document.getElementById("tablero");
+ tablero.innerHTML="";
+ document.getElementById("resultado").hidden=true;
+
+ const cartas=barajar(mayores).slice(0,5);
+
+ cartas.forEach((datos,i)=>{
+  const carta=document.createElement("button");
+  carta.className="carta";
+  carta.setAttribute("aria-label","Elegir carta "+(i+1));
+
+  carta.innerHTML=`
+  <div class="interior">
+   <div class="dorso">
+    ☾
+    <small>✦ TAROT ✦</small>
+   </div>
+   <div class="frente">
+    <span class="simbolo">${datos[1]}</span>
+    <span class="nombre">${datos[0]}</span>
+   </div>
+  </div>`;
+
+  carta.onclick=()=>{
+   carta.classList.add("girada");
+   document.querySelectorAll(".carta").forEach(c=>{
+    c.disabled=true;
+   });
+   document.getElementById("titulo").textContent=datos[0];
+   document.getElementById("mensaje").textContent=datos[2];
+   document.getElementById("consejo").textContent=
+    "Consejo del día: "+datos[3];
+   document.getElementById("resultado").hidden=false;
+  };
+
+  tablero.appendChild(carta);
+ });
+}
+
+iniciar();
+</script>
+</body>
+</html>
