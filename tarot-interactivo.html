@@ -1,229 +1,947 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarot interactivo | La Bruja del Viento</title>
+<title>Tarot interactivo gratis | La Bruja del Viento</title>
+<meta name="description" content="Elige tu carta del día o una tirada gratuita de tres cartas con los 78 arcanos de La Bruja del Viento.">
 <style>
+:root{color-scheme:dark;--fondo:#14251d;--verde:#20382c;--oro:#dfc184;--crema:#f7f2e8;--borde:#9d8457}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#304b39,#101d17 80%);
-  color:#f7f2e8;
-  font-family:Georgia,serif;
-  text-align:center;
-  min-height:100vh;
-  padding:30px 15px;
-}
-h1{
-  color:#dfc184;
-  font-size:clamp(30px,6vw,48px);
-}
-h2,h3{color:#dfc184}
-p{line-height:1.6}
-.tablero{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
-  max-width:1100px;
-  margin:35px auto;
-}
-.carta{
-  width:150px;
-  aspect-ratio:3/5;
-  perspective:1000px;
-  cursor:pointer;
-  background:none;
-  border:0;
-  padding:0;
-}
-.interior{
-  position:relative;
-  width:100%;
-  height:100%;
-  transition:transform .8s;
-  transform-style:preserve-3d;
-}
-.carta.girada .interior{
-  transform:rotateY(180deg);
-}
-.cara{
-  position:absolute;
-  inset:0;
-  backface-visibility:hidden;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 5px 15px #0007;
-}
-.cara img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.frente{
-  transform:rotateY(180deg);
-}
-.carta:not(:disabled):hover{
-  filter:brightness(1.15);
-}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#344e3c,#101d17 75%);color:var(--crema);font-family:Georgia,serif;text-align:center;padding:24px 16px 35px}
+a{color:inherit}button,select{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fff3cc;outline-offset:4px}
+h1,h2,h3{color:var(--oro);font-weight:normal}
+h1{font-size:clamp(28px,5vw,43px);margin:7px 0 4px;line-height:1.13}
+h2{font-size:clamp(25px,4vw,36px);margin:12px 0}
+h3{font-size:23px;margin:10px 0}
+p{line-height:1.6;margin:8px 0}
+header{margin:0 auto 20px;max-width:920px}
+.brand-icon{font-size:24px;color:var(--oro)}
+.brand-sub{font-size:13px;color:#dfc184;letter-spacing:2px}
+main{max-width:1020px;margin:auto}
+.controles{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:14px 22px;margin:18px auto 16px}
+.control{display:grid;gap:7px;text-align:left;min-width:0}
+.control-label{font-size:13px;color:#e8d8b8}
+.modos{display:flex;gap:4px;padding:4px;background:#102019;border:1px solid #8e7950;border-radius:10px}
+.modo{cursor:pointer;background:transparent;color:var(--crema);border:0;border-radius:7px;padding:10px 15px;line-height:1.25}
+.modo[aria-pressed=true]{background:var(--oro);color:var(--fondo);font-weight:bold}
+select{min-height:48px;max-width:100%;padding:10px 34px 10px 13px;border:1px solid #a68d5e;border-radius:10px;background:#172b20;color:var(--crema)}
+.instruccion{color:#e7dfd0;font-size:16px}
+.progreso{color:var(--oro);font-size:15px;min-height:26px;margin:12px auto 3px}
+.tablero{display:flex;justify-content:center;flex-wrap:wrap;align-items:start;gap:clamp(8px,2vw,18px);max-width:950px;margin:12px auto 18px}
+.puesto{width:clamp(90px,16vw,154px);min-width:0}
+.carta{display:block;width:100%;aspect-ratio:3/5;perspective:1100px;cursor:pointer;background:none;border:0;padding:0;position:relative}
+.interior{position:relative;width:100%;height:100%;transition:transform .75s;transform-style:preserve-3d}
+.carta.girada .interior{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px #0007;background:#14251d;border:1px solid #a58c59;display:flex;align-items:center;justify-content:center}
+.cara img{width:100%;height:100%;object-fit:contain;display:block}
+.frente{transform:rotateY(180deg);background:#14251d}
+.carta:not(:disabled):hover{filter:brightness(1.13)}
+.carta:not(:disabled):active{transform:scale(.98)}
 .carta:disabled{cursor:default}
-.resultado{
-  max-width:650px;
-  margin:30px auto;
-  padding:25px;
-  border:1px solid #c6a66b;
-  border-radius:15px;
-  background:#20382c;
-}
-.boton{
-  display:inline-block;
-  background:#c6a66b;
-  color:#14251d;
-  border:0;
-  border-radius:30px;
-  padding:14px 24px;
-  margin:8px;
-  font:inherit;
-  text-decoration:none;
-  cursor:pointer;
-}
-#resultado[hidden]{display:none}
-footer{
-  margin-top:35px;
-  font-size:13px;
-  opacity:.75;
-}
+.carta.no-elegida{opacity:.5}
+.carta.girada .cara{box-shadow:0 0 16px #c6a66b55}
+.etiqueta-carta{display:block;color:#dfc184;font-size:13px;margin:9px auto 0;min-height:34px;line-height:1.25}
+.resultados{max-width:900px;margin:18px auto 10px}
+.panel-resultado{border:1px solid #957e53;background:#20382c;border-radius:14px;padding:18px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;text-align:left;margin:12px auto;max-width:760px}
+.resultado-img{width:100%;max-height:206px;object-fit:contain;border-radius:7px;background:#14251d}
+.posicion{font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--oro);margin-bottom:3px}
+.panel-resultado h3{margin:0 0 8px;font-size:24px}
+.panel-resultado p{font-size:16px;margin:7px 0}
+.tema-texto{color:#e8d8b8}
+.consejo{border-top:1px solid #8c7953;padding-top:8px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#c6a66b;color:#14251d;border:1px solid #c6a66b;border-radius:24px;padding:12px 21px;margin:5px;font:inherit;text-decoration:none;cursor:pointer}
+.boton:hover{background:#e2c58d}
+.secundario{background:transparent;color:var(--crema);border-color:#b99b62}
+.secundario:hover{background:#284333}
+.acciones{margin:13px auto 25px}
+.cierre{max-width:720px;margin:22px auto 0;padding-top:20px;border-top:1px solid #7f7050}
+.cierre h3{margin:0 0 6px}
+footer{font-size:13px;color:#d4cbbd;margin:25px auto 0;max-width:710px;line-height:1.6}
+[hidden]{display:none!important}
 @media(max-width:600px){
-  .carta{width:28%}
-  .tablero{gap:10px}
+ body{padding:18px 12px 25px}
+ header{margin-bottom:15px}
+ .controles{gap:12px;margin:15px auto;align-items:center}
+ .control{width:min(100%,360px)}
+ .modos{width:100%}.modo{flex:1;padding:10px 7px}
+ select{width:100%}
+ .tablero{gap:9px;max-width:410px}
+ .puesto{width:min(29.5%,116px)}
+ .etiqueta-carta{font-size:12px;min-height:25px;margin-top:6px}
+ .panel-resultado{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px 12px;align-items:start}
+ .panel-resultado h3{font-size:21px}
+ .panel-resultado p{font-size:15px}
+ .acciones{margin-bottom:15px}
 }
-@media(prefers-reduced-motion:reduce){
-  .interior{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.interior{transition:none}.carta:not(:disabled):active{transform:none}}
 </style>
 </head>
 <body>
-
-<div>☾ ✦ ☽</div>
-<h1>La Bruja del Viento</h1>
-<h2>Tu carta del día</h2>
-
-<p>Respira profundamente, conecta contigo<br>
-y elige la carta que más llame tu atención.</p>
-
-<div class="tablero" id="tablero"></div>
-
-<div class="resultado" id="resultado" hidden>
-  <h2 id="nombre"></h2>
-  <p id="mensaje"></p>
-  <p><strong>Consejo del día:</strong>
-  <span id="consejo"></span></p>
-  <button class="boton" onclick="barajar()">
-    Barajar de nuevo
-  </button>
-</div>
-
-<h3>¿Quieres profundizar en tu lectura?</h3>
-<p>Descubre una lectura personalizada conmigo.</p>
-
-<a class="boton"
-href="https://wa.me/34673790307?text=Hola%20Alejandra.%20He%20probado%20el%20tarot%20interactivo%20y%20quiero%20informacion%20sobre%20una%20lectura%20personalizada.">
-Solicitar una lectura
-</a>
-
-<a class="boton" href="index.html">
-Volver a la web
-</a>
-
-<footer>
-La Bruja del Viento<br>
-El tarot es una herramienta simbólica de reflexión
-y autoconocimiento.
-</footer>
-
+<header>
+ <div class="brand-icon" aria-hidden="true">☾ ✦ ☽</div>
+ <h1>La Bruja del Viento</h1>
+ <div class="brand-sub">TAROT INTERACTIVO GRATUITO</div>
+</header>
+<main>
+ <h2 id="titulo-tirada">Tu carta del día</h2>
+ <p class="instruccion" id="instruccion">Respira, conecta con tu intuición y elige una carta.</p>
+ <div class="controles">
+  <div class="control">
+   <span class="control-label" id="modo-label">Tipo de tirada</span>
+   <div class="modos" role="group" aria-labelledby="modo-label">
+    <button class="modo" type="button" id="modo-uno" aria-pressed="true">Carta del día</button>
+    <button class="modo" type="button" id="modo-tres" aria-pressed="false">Tres cartas</button>
+   </div>
+  </div>
+  <div class="control">
+   <label class="control-label" for="tema">Tema de tu consulta</label>
+   <select id="tema">
+    <option value="general">Consulta general</option>
+    <option value="amor">Amor y relaciones</option>
+    <option value="trabajo">Trabajo y dinero</option>
+    <option value="futuro">Futuro y nuevos caminos</option>
+   </select>
+  </div>
+ </div>
+ <p class="progreso" id="progreso" role="status" aria-live="polite"></p>
+ <div class="tablero" id="tablero" aria-label="Cinco cartas para elegir"></div>
+ <section class="resultados" id="resultado" hidden aria-labelledby="titulo-resultado">
+  <h2 id="titulo-resultado">Tu mensaje</h2>
+  <div id="lecturas"></div>
+ </section>
+ <div class="acciones">
+  <button class="boton secundario" type="button" id="reiniciar">⟳ Barajar de nuevo</button>
+ </div>
+ <section class="cierre">
+  <h3>¿Quieres profundizar en tu lectura?</h3>
+  <p>Descubre una lectura personalizada conmigo.</p>
+  <a id="whatsapp" class="boton" href="https://wa.me/34673790307" target="_blank" rel="noopener noreferrer">Solicitar una lectura</a>
+  <a class="boton secundario" href="index.html">Volver a la web</a>
+ </section>
+</main>
+<footer>La Bruja del Viento · Baraja de 78 arcanos<br>Las lecturas se generan al azar y son simbólicas, para reflexionar y conocerte mejor. No predicen el futuro con certeza ni sustituyen el asesoramiento profesional.</footer>
 <script>
-const arcanos=[
-["El Loco","Nuevos comienzos, libertad y espontaneidad.","Atrévete a dar un paso diferente."],
-["El Mago","Iniciativa, creatividad y recursos personales.","Confía en tus capacidades."],
-["La Sacerdotisa","Intuición, silencio y sabiduría interior.","Escucha lo que sientes antes de actuar."],
-["La Emperatriz","Creatividad, crecimiento y abundancia.","Dedica tiempo a cuidar de ti."],
-["El Emperador","Estabilidad, orden y responsabilidad.","Establece límites claros."],
-["El Hierofante","Aprendizaje, valores y tradición.","Busca orientación sin olvidar tu criterio."],
-["Los Enamorados","Elecciones, vínculos y armonía.","Elige aquello que esté en consonancia contigo."],
-["El Carro","Determinación, avance y voluntad.","Mantén el rumbo hacia tus objetivos."],
-["La Fuerza","Coraje, paciencia y dominio interior.","Responde con serenidad."],
-["El Ermitaño","Introspección, prudencia y reflexión.","Regálate un momento de silencio."],
-["La Rueda de la Fortuna","Cambios, ciclos y nuevas posibilidades.","Acepta aquello que no puedes controlar."],
-["La Justicia","Equilibrio, verdad y responsabilidad.","Valora los hechos antes de decidir."],
-["El Colgado","Pausa, aceptación y nuevas perspectivas.","Observa la situación desde otro ángulo."],
-["La Muerte","Transformación, cierre y renovación.","Permítete dejar atrás lo que ya no necesitas."],
-["La Templanza","Armonía, moderación y equilibrio.","Encuentra tu propio ritmo."],
-["El Diablo","Apegos, deseos y patrones limitantes.","Reflexiona sobre aquello que limita tu libertad."],
-["La Torre","Cambios profundos y revisión de estructuras.","Busca nuevas bases cuando algo deja de funcionar."],
-["La Estrella","Esperanza, inspiración y confianza.","Reserva espacio para tus ilusiones."],
-["La Luna","Emociones, incertidumbre e intuición.","No confundas tus temores con certezas."],
-["El Sol","Claridad, alegría y vitalidad.","Disfruta de las pequeñas cosas."],
-["El Juicio","Renovación, conciencia y aprendizaje.","Reconoce cuánto has aprendido."],
-["El Mundo","Plenitud, integración y culminación.","Celebra tus logros y aprendizajes."]
+const mazoCompleto = [
+ {
+  "nombre": "El Loco",
+  "mensaje": "Nuevos comienzos, libertad y espontaneidad.",
+  "consejo": "Atrévete a dar un paso diferente.",
+  "amor": "Abre espacio a vínculos nuevos sin precipitarte.",
+  "trabajo": "Explora una idea nueva y calcula los pasos necesarios.",
+  "futuro": "Considera un comienzo distinto, sin dar por seguro el resultado.",
+  "imagen": "arcano-00.jpg"
+ },
+ {
+  "nombre": "El Mago",
+  "mensaje": "Iniciativa, creatividad y recursos personales.",
+  "consejo": "Confía en tus capacidades.",
+  "amor": "Exprésate con honestidad y toma la iniciativa con respeto.",
+  "trabajo": "Utiliza los recursos y habilidades que ya tienes.",
+  "futuro": "Explora qué puedes crear con lo que tienes a tu alcance.",
+  "imagen": "arcano-01.jpg"
+ },
+ {
+  "nombre": "La Sacerdotisa",
+  "mensaje": "Intuición, silencio y sabiduría interior.",
+  "consejo": "Escucha lo que sientes antes de actuar.",
+  "amor": "Escucha tus sentimientos sin adivinar los de otra persona.",
+  "trabajo": "Tómate tiempo para observar y reunir información.",
+  "futuro": "Deja espacio para lo que aún no sabes.",
+  "imagen": "arcano-02.jpg"
+ },
+ {
+  "nombre": "La Emperatriz",
+  "mensaje": "Creatividad, crecimiento y abundancia.",
+  "consejo": "Dedica tiempo a cuidar de ti.",
+  "amor": "Cuida los vínculos que te permiten crecer.",
+  "trabajo": "Nutre tus proyectos con constancia y creatividad.",
+  "futuro": "Piensa en qué aspecto de tu vida deseas cultivar.",
+  "imagen": "arcano-03.jpg"
+ },
+ {
+  "nombre": "El Emperador",
+  "mensaje": "Estabilidad, orden y responsabilidad.",
+  "consejo": "Establece límites claros.",
+  "amor": "Establece acuerdos y límites que respeten a ambas partes.",
+  "trabajo": "Organiza tus prioridades y responsabilidades.",
+  "futuro": "Crea una base estable para tus próximos pasos.",
+  "imagen": "arcano-04.jpg"
+ },
+ {
+  "nombre": "El Hierofante",
+  "mensaje": "Aprendizaje, valores y tradición.",
+  "consejo": "Busca orientación sin olvidar tu criterio.",
+  "amor": "Reflexiona sobre los valores que compartes en tus vínculos.",
+  "trabajo": "Busca aprendizaje y orientación cualificada si la necesitas.",
+  "futuro": "Valora qué tradiciones o aprendizajes quieres conservar.",
+  "imagen": "arcano-05.jpg"
+ },
+ {
+  "nombre": "Los Enamorados",
+  "mensaje": "Elecciones, vínculos y armonía.",
+  "consejo": "Elige aquello que esté en consonancia contigo.",
+  "amor": "Examina tus decisiones afectivas y tus valores.",
+  "trabajo": "Elige entre alternativas según tus prioridades.",
+  "futuro": "Considera opciones que sean coherentes contigo.",
+  "imagen": "arcano-06.jpg"
+ },
+ {
+  "nombre": "El Carro",
+  "mensaje": "Determinación, avance y voluntad.",
+  "consejo": "Mantén el rumbo hacia tus objetivos.",
+  "amor": "Avanza en tus relaciones sin forzar su ritmo.",
+  "trabajo": "Define un rumbo y evita dispersarte.",
+  "futuro": "Elige una dirección que dependa de tus decisiones.",
+  "imagen": "arcano-07.jpg"
+ },
+ {
+  "nombre": "La Fuerza",
+  "mensaje": "Coraje, paciencia y dominio interior.",
+  "consejo": "Responde con serenidad.",
+  "amor": "Cultiva la paciencia y el respeto por tus propios límites.",
+  "trabajo": "Afronta los retos con constancia en lugar de prisa.",
+  "futuro": "Reconoce las fortalezas que te acompañan.",
+  "imagen": "arcano-08.jpg"
+ },
+ {
+  "nombre": "El Ermitaño",
+  "mensaje": "Introspección, prudencia y reflexión.",
+  "consejo": "Regálate un momento de silencio.",
+  "amor": "Dedica un tiempo a entender lo que necesitas de un vínculo.",
+  "trabajo": "Revisa tus objetivos con tranquilidad.",
+  "futuro": "Considera una pausa para elegir con más claridad.",
+  "imagen": "arcano-09.jpg"
+ },
+ {
+  "nombre": "La Rueda de la Fortuna",
+  "mensaje": "Cambios, ciclos y nuevas posibilidades.",
+  "consejo": "Acepta aquello que no puedes controlar.",
+  "amor": "Acepta que los vínculos evolucionan y no todo está bajo tu control.",
+  "trabajo": "Prepárate para cambios con alternativas flexibles.",
+  "futuro": "Piensa en cómo adaptarte a un cambio de circunstancias.",
+  "imagen": "arcano-10.jpg"
+ },
+ {
+  "nombre": "La Justicia",
+  "mensaje": "Equilibrio, verdad y responsabilidad.",
+  "consejo": "Valora los hechos antes de decidir.",
+  "amor": "Busca reciprocidad y escucha ambas perspectivas.",
+  "trabajo": "Revisa acuerdos y decisiones con atención a los hechos.",
+  "futuro": "Valora las consecuencias de cada elección.",
+  "imagen": "arcano-11.jpg"
+ },
+ {
+  "nombre": "El Colgado",
+  "mensaje": "Pausa, aceptación y nuevas perspectivas.",
+  "consejo": "Observa la situación desde otro ángulo.",
+  "amor": "Observa una situación afectiva desde otra perspectiva.",
+  "trabajo": "Revisa tu estrategia antes de insistir.",
+  "futuro": "Permítete hacer una pausa antes de elegir.",
+  "imagen": "arcano-12.jpg"
+ },
+ {
+  "nombre": "La Muerte",
+  "mensaje": "Transformación, cierre y renovación.",
+  "consejo": "Permítete dejar atrás lo que ya no necesitas.",
+  "amor": "Reflexiona sobre vínculos o hábitos que ya no te hacen bien.",
+  "trabajo": "Valora el cierre de una etapa y qué puedes aprender.",
+  "futuro": "Considera qué cambios facilitarían una nueva etapa.",
+  "imagen": "arcano-13.jpg"
+ },
+ {
+  "nombre": "La Templanza",
+  "mensaje": "Armonía, moderación y equilibrio.",
+  "consejo": "Encuentra tu propio ritmo.",
+  "amor": "Busca un ritmo de comunicación y convivencia equilibrado.",
+  "trabajo": "Combina esfuerzo y descanso; evita extremos.",
+  "futuro": "Acepta que los cambios pueden ser graduales.",
+  "imagen": "arcano-14.jpg"
+ },
+ {
+  "nombre": "El Diablo",
+  "mensaje": "Apegos, deseos y patrones limitantes.",
+  "consejo": "Reflexiona sobre aquello que limita tu libertad.",
+  "amor": "Identifica patrones de dependencia o apego sin juzgarte.",
+  "trabajo": "Revisa compromisos que puedan limitar tus opciones.",
+  "futuro": "Distingue deseos, presiones y decisiones libres.",
+  "imagen": "arcano-15.jpg"
+ },
+ {
+  "nombre": "La Torre",
+  "mensaje": "Cambios profundos y revisión de estructuras.",
+  "consejo": "Busca nuevas bases cuando algo deja de funcionar.",
+  "amor": "Reflexiona sobre cómo reconstruir acuerdos tras un cambio.",
+  "trabajo": "Revisa tus planes si las circunstancias cambian.",
+  "futuro": "Piensa en qué bases necesitas fortalecer.",
+  "imagen": "arcano-16.jpg"
+ },
+ {
+  "nombre": "La Estrella",
+  "mensaje": "Esperanza, inspiración y confianza.",
+  "consejo": "Reserva espacio para tus ilusiones.",
+  "amor": "Cultiva la confianza sin idealizar a nadie.",
+  "trabajo": "Dedica espacio a proyectos que te inspiren.",
+  "futuro": "Identifica motivos de esperanza y acciones posibles.",
+  "imagen": "arcano-17.jpg"
+ },
+ {
+  "nombre": "La Luna",
+  "mensaje": "Emociones, incertidumbre e intuición.",
+  "consejo": "No confundas tus temores con certezas.",
+  "amor": "Habla de tus dudas y evita sacar conclusiones sin hechos.",
+  "trabajo": "Verifica la información antes de asumir riesgos.",
+  "futuro": "Tolera la incertidumbre sin convertirla en una predicción.",
+  "imagen": "arcano-18.jpg"
+ },
+ {
+  "nombre": "El Sol",
+  "mensaje": "Claridad, alegría y vitalidad.",
+  "consejo": "Disfruta de las pequeñas cosas.",
+  "amor": "Disfruta de los gestos honestos y sencillos.",
+  "trabajo": "Reconoce avances y comunica tus ideas con claridad.",
+  "futuro": "Valora los aspectos de tu vida que te aportan energía.",
+  "imagen": "arcano-19.jpg"
+ },
+ {
+  "nombre": "El Juicio",
+  "mensaje": "Renovación, conciencia y aprendizaje.",
+  "consejo": "Reconoce cuánto has aprendido.",
+  "amor": "Aprende de experiencias afectivas anteriores.",
+  "trabajo": "Revisa qué aprendizajes puedes aplicar a tus proyectos.",
+  "futuro": "Considera qué oportunidad de renovación deseas explorar.",
+  "imagen": "arcano-20.jpg"
+ },
+ {
+  "nombre": "El Mundo",
+  "mensaje": "Plenitud, integración y culminación.",
+  "consejo": "Celebra tus logros y aprendizajes.",
+  "amor": "Reconoce el valor de lo vivido y de los vínculos sanos.",
+  "trabajo": "Celebra los objetivos alcanzados y revisa los siguientes.",
+  "futuro": "Reflexiona sobre qué ciclo deseas cerrar y cómo comenzar otro.",
+  "imagen": "arcano-21.jpg"
+ },
+ {
+  "nombre": "As de Bastos",
+  "mensaje": "Inspiración, iniciativa y energía creativa.",
+  "consejo": "Da forma a una idea con un primer paso.",
+  "amor": "Explora la ilusión sin apresurar los vínculos.",
+  "trabajo": "Empieza un proyecto con un objetivo pequeño.",
+  "futuro": "Observa qué posibilidad despierta entusiasmo.",
+  "imagen": "01-as-de-bastos.jpg"
+ },
+ {
+  "nombre": "Dos de Bastos",
+  "mensaje": "Planificación, visión y decisiones.",
+  "consejo": "Compara tus opciones antes de avanzar.",
+  "amor": "Habla sobre lo que deseas construir.",
+  "trabajo": "Revisa dos alternativas y sus recursos.",
+  "futuro": "Considera qué dirección quieres explorar.",
+  "imagen": "02-2-de-bastos.jpg"
+ },
+ {
+  "nombre": "Tres de Bastos",
+  "mensaje": "Expansión, perspectiva y progreso.",
+  "consejo": "Abre tu mirada a otras posibilidades.",
+  "amor": "Deja espacio para proyectos compartidos.",
+  "trabajo": "Explora alianzas y oportunidades realistas.",
+  "futuro": "Piensa en cómo ampliar tu horizonte.",
+  "imagen": "03-3-de-bastos.jpg"
+ },
+ {
+  "nombre": "Cuatro de Bastos",
+  "mensaje": "Celebración, comunidad y estabilidad.",
+  "consejo": "Disfruta del apoyo de quienes te rodean.",
+  "amor": "Valora los momentos compartidos y la seguridad del vínculo.",
+  "trabajo": "Reconoce el progreso de tu equipo.",
+  "futuro": "Cultiva una base que sostenga tus próximos pasos.",
+  "imagen": "04-4-de-bastos.jpg"
+ },
+ {
+  "nombre": "Cinco de Bastos",
+  "mensaje": "Competencia, diferencias y desafíos.",
+  "consejo": "Escucha otras perspectivas sin perder tu criterio.",
+  "amor": "Aborda desacuerdos con respeto.",
+  "trabajo": "Prioriza la cooperación frente a la rivalidad.",
+  "futuro": "Considera cómo responder a posibles diferencias.",
+  "imagen": "05-5-de-bastos.jpg"
+ },
+ {
+  "nombre": "Seis de Bastos",
+  "mensaje": "Reconocimiento, confianza y avance.",
+  "consejo": "Reconoce tus logros sin compararte.",
+  "amor": "Celebra los avances del vínculo sin buscar aprobación constante.",
+  "trabajo": "Valora tus resultados y comparte el mérito.",
+  "futuro": "Identifica un avance que puedas consolidar.",
+  "imagen": "06-6-de-bastos.jpg"
+ },
+ {
+  "nombre": "Siete de Bastos",
+  "mensaje": "Firmeza, defensa de valores y perseverancia.",
+  "consejo": "Protege tus límites sin agotarte.",
+  "amor": "Defiende tus necesidades de forma respetuosa.",
+  "trabajo": "Sostén tus prioridades sin asumir todas las tareas.",
+  "futuro": "Piensa qué merece tu esfuerzo.",
+  "imagen": "07-7-de-bastos.jpg"
+ },
+ {
+  "nombre": "Ocho de Bastos",
+  "mensaje": "Movimiento, comunicación y rapidez.",
+  "consejo": "Mantén la atención aunque todo avance deprisa.",
+  "amor": "Comunica lo que sientes sin impulsividad.",
+  "trabajo": "Organiza los mensajes y tareas pendientes.",
+  "futuro": "Prepárate para decidir con calma ante cambios rápidos.",
+  "imagen": "08-8-de-bastos.jpg"
+ },
+ {
+  "nombre": "Nueve de Bastos",
+  "mensaje": "Resistencia, experiencia y cautela.",
+  "consejo": "Respeta tus límites y reserva energía.",
+  "amor": "Cuida tus necesidades tras experiencias difíciles.",
+  "trabajo": "Revisa tu carga y solicita apoyo si hace falta.",
+  "futuro": "Reconoce qué te ayudará a sostener el esfuerzo.",
+  "imagen": "09-9-de-bastos.jpg"
+ },
+ {
+  "nombre": "Diez de Bastos",
+  "mensaje": "Responsabilidades, carga y esfuerzo.",
+  "consejo": "Reparte las tareas y no cargues con todo.",
+  "amor": "Busca una distribución equilibrada de responsabilidades.",
+  "trabajo": "Delega o reduce compromisos innecesarios.",
+  "futuro": "Considera qué puedes simplificar.",
+  "imagen": "10-10-de-bastos.jpg"
+ },
+ {
+  "nombre": "Sota de Bastos",
+  "mensaje": "Curiosidad, entusiasmo y exploración.",
+  "consejo": "Prueba una idea sin exigirte perfección.",
+  "amor": "Acércate a nuevas conversaciones con curiosidad.",
+  "trabajo": "Aprende una habilidad o explora un proyecto.",
+  "futuro": "Experimenta con un paso pequeño y reversible.",
+  "imagen": "11-sota-de-bastos.jpg"
+ },
+ {
+  "nombre": "Caballero de Bastos",
+  "mensaje": "Impulso, aventura y acción.",
+  "consejo": "Canaliza tu energía sin precipitarte.",
+  "amor": "Distingue entusiasmo de compromiso sostenido.",
+  "trabajo": "Actúa con iniciativa y un plan realista.",
+  "futuro": "Valora las oportunidades sin reaccionar por impulso.",
+  "imagen": "12-caballero-de-bastos.jpg"
+ },
+ {
+  "nombre": "Reina de Bastos",
+  "mensaje": "Seguridad, creatividad y calidez.",
+  "consejo": "Confía en tu capacidad de expresarte.",
+  "amor": "Muéstrate con autenticidad y respeta tus límites.",
+  "trabajo": "Usa tu creatividad e iniciativa con generosidad.",
+  "futuro": "Cultiva la confianza necesaria para avanzar.",
+  "imagen": "13-reina-de-bastos.jpg"
+ },
+ {
+  "nombre": "Rey de Bastos",
+  "mensaje": "Liderazgo, visión y determinación.",
+  "consejo": "Dirige tu energía hacia una meta clara.",
+  "amor": "Comparte decisiones sin imponer tu voluntad.",
+  "trabajo": "Lidera con responsabilidad y escucha.",
+  "futuro": "Define una dirección que inspire acciones concretas.",
+  "imagen": "14-rey-de-bastos.jpg"
+ },
+ {
+  "nombre": "As de Copas",
+  "mensaje": "Apertura emocional, sensibilidad y afecto.",
+  "consejo": "Permítete reconocer lo que sientes.",
+  "amor": "Acoge los sentimientos propios con honestidad.",
+  "trabajo": "Busca tareas que conecten con tus valores.",
+  "futuro": "Explora una forma nueva de cuidar tu bienestar emocional.",
+  "imagen": "01-as-de-copas.jpg"
+ },
+ {
+  "nombre": "Dos de Copas",
+  "mensaje": "Reciprocidad, encuentro y cooperación.",
+  "consejo": "Busca relaciones basadas en el respeto mutuo.",
+  "amor": "Valora la comunicación y los acuerdos reales.",
+  "trabajo": "Construye colaboraciones equilibradas.",
+  "futuro": "Considera qué vínculos deseas fortalecer.",
+  "imagen": "02-2-de-copas.jpg"
+ },
+ {
+  "nombre": "Tres de Copas",
+  "mensaje": "Amistad, celebración y apoyo compartido.",
+  "consejo": "Reserva tiempo para las personas que te hacen bien.",
+  "amor": "Disfruta del cariño y la amistad sin expectativas rígidas.",
+  "trabajo": "Reconoce el apoyo del equipo.",
+  "futuro": "Identifica una comunidad que pueda acompañarte.",
+  "imagen": "03-3-de-copas.jpg"
+ },
+ {
+  "nombre": "Cuatro de Copas",
+  "mensaje": "Pausa, desinterés y revisión emocional.",
+  "consejo": "Pregúntate qué necesitas antes de decidir.",
+  "amor": "Escucha si necesitas espacio o renovar la comunicación.",
+  "trabajo": "Revisa qué tareas te motivan y cuáles no.",
+  "futuro": "Considera posibilidades que aún no has examinado.",
+  "imagen": "04-4-de-copas.jpg"
+ },
+ {
+  "nombre": "Cinco de Copas",
+  "mensaje": "Pérdida, tristeza y aprendizaje emocional.",
+  "consejo": "Date permiso para sentir y busca apoyo si lo necesitas.",
+  "amor": "Reconoce una decepción sin negar lo que todavía te sostiene.",
+  "trabajo": "Aprende de los contratiempos y revisa tus opciones.",
+  "futuro": "Recuerda que hay caminos más allá de un revés.",
+  "imagen": "05-5-de-copas.jpg"
+ },
+ {
+  "nombre": "Seis de Copas",
+  "mensaje": "Recuerdos, cariño y experiencias del pasado.",
+  "consejo": "Recoge aprendizajes sin idealizar el pasado.",
+  "amor": "Reflexiona sobre recuerdos que influyen en tus vínculos.",
+  "trabajo": "Recupera habilidades o ideas que te sirvieron.",
+  "futuro": "Decide qué aprendizajes del pasado quieres conservar.",
+  "imagen": "06-6-de-copas.jpg"
+ },
+ {
+  "nombre": "Siete de Copas",
+  "mensaje": "Opciones, imaginación e incertidumbre.",
+  "consejo": "Distingue lo que deseas de lo que es posible.",
+  "amor": "Evita idealizar y observa hechos concretos.",
+  "trabajo": "Prioriza opciones viables y comprueba la información.",
+  "futuro": "Elige qué alternativa merece una exploración realista.",
+  "imagen": "07-7-de-copas.jpg"
+ },
+ {
+  "nombre": "Ocho de Copas",
+  "mensaje": "Desapego, búsqueda interior y cambio de rumbo.",
+  "consejo": "Valora qué necesitas dejar atrás.",
+  "amor": "Considera tus necesidades sin decidir por miedo.",
+  "trabajo": "Revisa si una etapa o tarea sigue encajando contigo.",
+  "futuro": "Explora qué dirección sería más coherente con tus valores.",
+  "imagen": "08-8-de-copas.jpg"
+ },
+ {
+  "nombre": "Nueve de Copas",
+  "mensaje": "Satisfacción, gratitud y deseos personales.",
+  "consejo": "Aprecia lo conseguido sin exigir perfección.",
+  "amor": "Valora el bienestar propio dentro de tus relaciones.",
+  "trabajo": "Reconoce los logros y revisa las metas pendientes.",
+  "futuro": "Identifica qué sería una satisfacción auténtica.",
+  "imagen": "09-9-de-copas.jpg"
+ },
+ {
+  "nombre": "Diez de Copas",
+  "mensaje": "Armonía, pertenencia y bienestar compartido.",
+  "consejo": "Cuida los vínculos que te aportan tranquilidad.",
+  "amor": "Cultiva acuerdos afectivos respetuosos.",
+  "trabajo": "Busca equilibrio entre trabajo y vida personal.",
+  "futuro": "Piensa qué significa para ti una vida satisfactoria.",
+  "imagen": "10-10-de-copas.jpg"
+ },
+ {
+  "nombre": "Sota de Copas",
+  "mensaje": "Sensibilidad, curiosidad emocional y mensajes.",
+  "consejo": "Exprésate con sinceridad y escucha.",
+  "amor": "Abre una conversación sin asumir lo que siente la otra persona.",
+  "trabajo": "Experimenta con ideas creativas y feedback.",
+  "futuro": "Explora sentimientos nuevos sin juzgarlos.",
+  "imagen": "11-sota-de-copas.jpg"
+ },
+ {
+  "nombre": "Caballero de Copas",
+  "mensaje": "Romanticismo, inspiración e intención emocional.",
+  "consejo": "Combina sensibilidad con realismo.",
+  "amor": "Valora gestos y actos, no solo palabras.",
+  "trabajo": "Dedica espacio a proyectos creativos sin perder el sentido práctico.",
+  "futuro": "Considera cómo transformar una inspiración en acción.",
+  "imagen": "12-caballero-de-copas.jpg"
+ },
+ {
+  "nombre": "Reina de Copas",
+  "mensaje": "Empatía, intuición y cuidado emocional.",
+  "consejo": "Cuídate tanto como cuidas a otros.",
+  "amor": "Escucha con empatía sin olvidar tus límites.",
+  "trabajo": "Apoya a otros sin asumir su responsabilidad.",
+  "futuro": "Cultiva recursos de bienestar y reflexión.",
+  "imagen": "13-reina-de-copas.jpg"
+ },
+ {
+  "nombre": "Rey de Copas",
+  "mensaje": "Madurez emocional, calma y comprensión.",
+  "consejo": "Responde desde la serenidad.",
+  "amor": "Comunica tus emociones con equilibrio y respeto.",
+  "trabajo": "Gestiona tensiones con calma y escucha.",
+  "futuro": "Piensa cómo responder de forma equilibrada a los cambios.",
+  "imagen": "14-rey-de-copas.jpg"
+ },
+ {
+  "nombre": "As de Espadas",
+  "mensaje": "Claridad, verdad e iniciativa mental.",
+  "consejo": "Busca información antes de tomar una decisión.",
+  "amor": "Habla con honestidad y escucha los hechos.",
+  "trabajo": "Define el problema y organiza tu plan.",
+  "futuro": "Considera qué necesitas comprender mejor.",
+  "imagen": "01-as-de-espadas.jpg"
+ },
+ {
+  "nombre": "Dos de Espadas",
+  "mensaje": "Dudas, equilibrio y decisiones pendientes.",
+  "consejo": "Date tiempo para reunir información.",
+  "amor": "No evites una conversación necesaria por miedo.",
+  "trabajo": "Compara ventajas, costes y alternativas.",
+  "futuro": "Identifica qué información te falta para elegir.",
+  "imagen": "02-2-de-espadas.jpg"
+ },
+ {
+  "nombre": "Tres de Espadas",
+  "mensaje": "Dolor emocional, decepción y verdad difícil.",
+  "consejo": "Permítete sentir y busca apoyo si lo necesitas.",
+  "amor": "Reconoce el dolor sin culparte ni atribuir intenciones sin pruebas.",
+  "trabajo": "Aprende de una dificultad sin definirte por ella.",
+  "futuro": "Piensa cómo recuperar equilibrio tras una experiencia difícil.",
+  "imagen": "03-3-de-espadas.jpg"
+ },
+ {
+  "nombre": "Cuatro de Espadas",
+  "mensaje": "Descanso, retiro y recuperación.",
+  "consejo": "Haz una pausa y respeta tu ritmo.",
+  "amor": "Concede espacio para descansar y reflexionar.",
+  "trabajo": "Programa descansos y revisa prioridades.",
+  "futuro": "Deja margen para recuperarte antes de avanzar.",
+  "imagen": "04-4-de-espadas.jpg"
+ },
+ {
+  "nombre": "Cinco de Espadas",
+  "mensaje": "Tensión, desacuerdos y consecuencias.",
+  "consejo": "Elige qué conflictos vale la pena abordar.",
+  "amor": "Evita competir por tener razón; busca acuerdos respetuosos.",
+  "trabajo": "Resuelve diferencias sin perjudicar a otros.",
+  "futuro": "Considera qué decisión reduciría tensiones innecesarias.",
+  "imagen": "05-5-de-espadas.jpg"
+ },
+ {
+  "nombre": "Seis de Espadas",
+  "mensaje": "Transición, cambio de perspectiva y avance gradual.",
+  "consejo": "Acepta ayuda si la necesitas.",
+  "amor": "Reflexiona sobre cómo pasar de una etapa difícil a otra más tranquila.",
+  "trabajo": "Planifica transiciones de forma gradual.",
+  "futuro": "Identifica recursos para avanzar con apoyo.",
+  "imagen": "06-6-de-espadas.jpg"
+ },
+ {
+  "nombre": "Siete de Espadas",
+  "mensaje": "Estrategia, discreción y prudencia.",
+  "consejo": "Verifica los hechos y actúa con honestidad.",
+  "amor": "Aclara dudas sin acusaciones ni suposiciones.",
+  "trabajo": "Protege tu información y revisa tus decisiones con transparencia.",
+  "futuro": "Examina estrategias antes de comprometerte.",
+  "imagen": "07-7-de-espadas.jpg"
+ },
+ {
+  "nombre": "Ocho de Espadas",
+  "mensaje": "Limitaciones percibidas, dudas y bloqueos mentales.",
+  "consejo": "Explora una alternativa que esté a tu alcance.",
+  "amor": "Distingue tus preocupaciones de lo que realmente sucede.",
+  "trabajo": "Busca recursos o apoyo para resolver un bloqueo.",
+  "futuro": "Considera opciones pequeñas que amplíen tu margen de acción.",
+  "imagen": "08-8-de-espadas.jpg"
+ },
+ {
+  "nombre": "Nueve de Espadas",
+  "mensaje": "Preocupación, pensamientos repetitivos e inquietud.",
+  "consejo": "Trata tus preocupaciones con compasión y busca apoyo si persisten.",
+  "amor": "Habla de tus dudas sin convertirlas en certezas.",
+  "trabajo": "Separa las preocupaciones de los problemas que puedes resolver.",
+  "futuro": "Identifica un paso práctico que pueda darte tranquilidad.",
+  "imagen": "09-9-de-espadas.jpg"
+ },
+ {
+  "nombre": "Diez de Espadas",
+  "mensaje": "Cierre, agotamiento y necesidad de recomenzar.",
+  "consejo": "Permítete cerrar una etapa y descansar.",
+  "amor": "Reconoce cuándo necesitas apoyo y límites.",
+  "trabajo": "Revisa un plan agotado y aprende de la experiencia.",
+  "futuro": "Piensa en qué recursos te ayudarían a empezar de nuevo.",
+  "imagen": "10-10-de-espadas.jpg"
+ },
+ {
+  "nombre": "Sota de Espadas",
+  "mensaje": "Curiosidad, observación y comunicación.",
+  "consejo": "Pregunta antes de dar algo por hecho.",
+  "amor": "Escucha y comunica tus preguntas con respeto.",
+  "trabajo": "Comprueba información y sigue aprendiendo.",
+  "futuro": "Explora un tema que te permita decidir mejor.",
+  "imagen": "11-sota-de-espadas.jpg"
+ },
+ {
+  "nombre": "Caballero de Espadas",
+  "mensaje": "Rapidez mental, determinación y debate.",
+  "consejo": "Piensa antes de responder por impulso.",
+  "amor": "Evita palabras precipitadas en conversaciones difíciles.",
+  "trabajo": "Actúa con decisión después de revisar los datos.",
+  "futuro": "Anticipa qué necesitas revisar antes de actuar.",
+  "imagen": "12-caballero-de-espadas.jpg"
+ },
+ {
+  "nombre": "Reina de Espadas",
+  "mensaje": "Discernimiento, independencia y límites.",
+  "consejo": "Utiliza la claridad sin perder la empatía.",
+  "amor": "Expresa tus necesidades con respeto.",
+  "trabajo": "Aplica criterios claros y revisa la información.",
+  "futuro": "Prioriza decisiones coherentes con tu criterio.",
+  "imagen": "13-reina-de-espadas.jpg"
+ },
+ {
+  "nombre": "Rey de Espadas",
+  "mensaje": "Razón, objetividad y responsabilidad.",
+  "consejo": "Combina análisis y empatía al decidir.",
+  "amor": "Busca acuerdos justos y escucha otras perspectivas.",
+  "trabajo": "Toma decisiones basadas en datos y principios.",
+  "futuro": "Piensa qué reglas te ayudarán a decidir con claridad.",
+  "imagen": "14-rey-de-espadas.jpg"
+ },
+ {
+  "nombre": "As de Oros",
+  "mensaje": "Oportunidad material, recursos y comienzos prácticos.",
+  "consejo": "Construye una base realista para tus objetivos.",
+  "amor": "Valora los gestos concretos de cuidado y estabilidad.",
+  "trabajo": "Considera oportunidades después de revisar sus condiciones.",
+  "futuro": "Identifica un recurso que puedas aprovechar.",
+  "imagen": "01-as-de-oros.jpg"
+ },
+ {
+  "nombre": "Dos de Oros",
+  "mensaje": "Equilibrio, adaptación y prioridades.",
+  "consejo": "Organiza tus responsabilidades con flexibilidad.",
+  "amor": "Equilibra tiempo personal y compartido.",
+  "trabajo": "Revisa tus compromisos y recursos disponibles.",
+  "futuro": "Considera cómo adaptarte a nuevas responsabilidades.",
+  "imagen": "02-2-de-oros.jpg"
+ },
+ {
+  "nombre": "Tres de Oros",
+  "mensaje": "Colaboración, aprendizaje y trabajo bien hecho.",
+  "consejo": "Reconoce las habilidades propias y ajenas.",
+  "amor": "Construye acuerdos mediante esfuerzos compartidos.",
+  "trabajo": "Busca colaboración y aprendizaje práctico.",
+  "futuro": "Explora qué apoyo o habilidad puede ayudarte a crecer.",
+  "imagen": "03-3-de-oros.jpg"
+ },
+ {
+  "nombre": "Cuatro de Oros",
+  "mensaje": "Seguridad, conservación y apego a recursos.",
+  "consejo": "Busca estabilidad sin cerrarte al cambio.",
+  "amor": "Distingue cuidado mutuo de control.",
+  "trabajo": "Revisa tus necesidades de ahorro y tus límites sin asumir riesgos.",
+  "futuro": "Considera qué conservar y qué puedes flexibilizar.",
+  "imagen": "04-4-de-oros.jpg"
+ },
+ {
+  "nombre": "Cinco de Oros",
+  "mensaje": "Dificultades, vulnerabilidad y apoyo.",
+  "consejo": "Recuerda que pedir ayuda también es una fortaleza.",
+  "amor": "Busca apoyo y comunicación en momentos difíciles.",
+  "trabajo": "Identifica recursos y opciones de apoyo ante dificultades materiales.",
+  "futuro": "Piensa en un recurso accesible que pueda ayudarte.",
+  "imagen": "05-5-de-oros.jpg"
+ },
+ {
+  "nombre": "Seis de Oros",
+  "mensaje": "Generosidad, intercambio y equilibrio.",
+  "consejo": "Busca maneras de dar y recibir justamente.",
+  "amor": "Revisa la reciprocidad y los límites del vínculo.",
+  "trabajo": "Valora acuerdos transparentes y un reparto justo.",
+  "futuro": "Considera qué apoyo puedes ofrecer o solicitar.",
+  "imagen": "06-6-de-oros.jpg"
+ },
+ {
+  "nombre": "Siete de Oros",
+  "mensaje": "Paciencia, evaluación y crecimiento gradual.",
+  "consejo": "Revisa lo que has sembrado antes de seguir.",
+  "amor": "Observa si el esfuerzo compartido es sostenible.",
+  "trabajo": "Evalúa resultados y ajusta tus expectativas.",
+  "futuro": "Reflexiona sobre qué proyecto merece paciencia.",
+  "imagen": "07-7-de-oros.jpg"
+ },
+ {
+  "nombre": "Ocho de Oros",
+  "mensaje": "Dedicación, aprendizaje y práctica.",
+  "consejo": "Dedica tiempo a mejorar una habilidad.",
+  "amor": "Cuida el vínculo con gestos constantes y sinceros.",
+  "trabajo": "Practica y mejora tus competencias paso a paso.",
+  "futuro": "Elige un hábito que quieras desarrollar.",
+  "imagen": "08-8-de-oros.jpg"
+ },
+ {
+  "nombre": "Nueve de Oros",
+  "mensaje": "Autonomía, bienestar y satisfacción material.",
+  "consejo": "Reconoce lo que has construido por ti.",
+  "amor": "Cultiva tu autonomía dentro de las relaciones.",
+  "trabajo": "Valora tu capacidad de gestionar recursos y proyectos.",
+  "futuro": "Identifica qué te ayudaría a vivir con más autonomía.",
+  "imagen": "09-9-de-oros.jpg"
+ },
+ {
+  "nombre": "Diez de Oros",
+  "mensaje": "Estabilidad, legado y proyectos a largo plazo.",
+  "consejo": "Valora las bases que sostienen tu vida.",
+  "amor": "Reflexiona sobre valores y proyectos compartidos.",
+  "trabajo": "Planifica objetivos a largo plazo con prudencia.",
+  "futuro": "Piensa en qué bases quieres construir para el futuro.",
+  "imagen": "10-10-de-oros.jpg"
+ },
+ {
+  "nombre": "Sota de Oros",
+  "mensaje": "Aprendizaje práctico, curiosidad y nuevas metas.",
+  "consejo": "Empieza con un objetivo concreto y alcanzable.",
+  "amor": "Practica la constancia en los gestos cotidianos.",
+  "trabajo": "Explora una formación o una nueva habilidad.",
+  "futuro": "Considera qué aprendizaje quieres convertir en práctica.",
+  "imagen": "11-sota-de-oros.jpg"
+ },
+ {
+  "nombre": "Caballero de Oros",
+  "mensaje": "Constancia, responsabilidad y progreso lento.",
+  "consejo": "Avanza paso a paso sin exigirte prisa.",
+  "amor": "Valora los hechos y el cuidado sostenido.",
+  "trabajo": "Mantén una rutina de trabajo realista.",
+  "futuro": "Elige un paso pequeño que puedas sostener.",
+  "imagen": "12-caballero-de-oros.jpg"
+ },
+ {
+  "nombre": "Reina de Oros",
+  "mensaje": "Cuidado, estabilidad y administración práctica.",
+  "consejo": "Cuida tus recursos y tu bienestar cotidiano.",
+  "amor": "Cultiva una relación que respete tus necesidades.",
+  "trabajo": "Organiza tus recursos con equilibrio y atención.",
+  "futuro": "Reflexiona sobre qué aporta estabilidad a tu día a día.",
+  "imagen": "13-reina-de-oros.jpg"
+ },
+ {
+  "nombre": "Rey de Oros",
+  "mensaje": "Experiencia, administración y solidez material.",
+  "consejo": "Actúa con prudencia y una visión a largo plazo.",
+  "amor": "Valora la fiabilidad sin confundir posesión con afecto.",
+  "trabajo": "Gestiona recursos con responsabilidad y revisa las condiciones.",
+  "futuro": "Considera cómo fortalecer tus bases sin prometer resultados.",
+  "imagen": "14-rey-de-oros.jpg"
+ }
 ];
-
-let elegida=false;
-
-function barajar(){
-  elegida=false;
-  const tablero=document.getElementById("tablero");
-  tablero.innerHTML="";
-  document.getElementById("resultado").hidden=true;
-
-  const mazo=arcanos.map((c,i)=>({
-    nombre:c[0],
-    mensaje:c[1],
-    consejo:c[2],
-    imagen:"arcano-"+String(i).padStart(2,"0")+".jpg"
-  }));
-
-  for(let i=mazo.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [mazo[i],mazo[j]]=[mazo[j],mazo[i]];
-  }
-
-  mazo.slice(0,5).forEach((arcano,i)=>{
-    const carta=document.createElement("button");
-    carta.className="carta";
-    carta.setAttribute("aria-label","Elegir carta "+(i+1));
-
-    carta.innerHTML=`
-      <div class="interior">
-        <div class="cara">
-          <img src="reverso.jpg" alt="">
-        </div>
-        <div class="cara frente">
-          <img src="${arcano.imagen}" alt="${arcano.nombre}">
-        </div>
-      </div>`;
-
-    carta.onclick=()=>{
-      if(elegida)return;
-      elegida=true;
-      carta.classList.add("girada");
-      carta.setAttribute("aria-label",arcano.nombre);
-
-      document.querySelectorAll(".carta").forEach(c=>{
-        c.disabled=true;
-      });
-
-      document.getElementById("nombre").textContent=arcano.nombre;
-      document.getElementById("mensaje").textContent=arcano.mensaje;
-      document.getElementById("consejo").textContent=arcano.consejo;
-      document.getElementById("resultado").hidden=false;
-    };
-
-    tablero.appendChild(carta);
-  });
+const porId = id => document.getElementById(id);
+const temas = {
+ general:"Consulta general",
+ amor:"Amor y relaciones",
+ trabajo:"Trabajo y dinero",
+ futuro:"Futuro y nuevos caminos"
+};
+const posiciones = [
+ {nombre:"Pasado",guia:"Reflexiona sobre experiencias y aprendizajes que pueden haber influido en tu camino."},
+ {nombre:"Presente",guia:"Observa cómo este mensaje puede relacionarse con tu situación actual."},
+ {nombre:"Futuro",guia:"Explora una posible dirección y los pasos que dependen de ti, no una predicción."}
+];
+let modo=1;
+let elegidas=[];
+let cartas=[];
+function azarBarajado(){
+ const copia=[...mazoCompleto];
+ for(let i=copia.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+ return copia.slice(0,5);
 }
-
+function actualizarWhatsApp(){
+ const tipo=modo===1?"la carta del día":"la tirada de tres cartas";
+ const mensaje="Hola, Alejandra. Vengo de La Bruja del Viento. He probado "+tipo+" ("+temas[porId("tema").value]+") y me gustaría información sobre una lectura personalizada.";
+ porId("whatsapp").href="https://wa.me/34673790307?text="+encodeURIComponent(mensaje);
+}
+function actualizarProgreso(){
+ const n=elegidas.length;
+ if(modo===1){
+  porId("progreso").textContent=n?"Tu carta está revelada.":"Elige una de las cinco cartas";
+ }else{
+  porId("progreso").textContent=n===3?"3 de 3 cartas reveladas · Tirada completa":n+" de 3 cartas · Elige la carta de "+posiciones[n].nombre.toLowerCase();
+ }
+}
+function imagen(src,alt,clase){
+ const img=document.createElement("img");
+ img.src=src;img.alt=alt;
+ if(clase)img.className=clase;
+ return img;
+}
+function crearCarta(arcano,i){
+ const puesto=document.createElement("div");
+ puesto.className="puesto";
+ const boton=document.createElement("button");
+ boton.className="carta";
+ boton.type="button";
+ boton.setAttribute("aria-label","Elegir carta "+(i+1));
+ const interior=document.createElement("div");interior.className="interior";
+ const dorso=document.createElement("div");dorso.className="cara";dorso.setAttribute("aria-hidden","true");dorso.appendChild(imagen("reverso.jpg",""));
+ const frente=document.createElement("div");frente.className="cara frente";frente.setAttribute("aria-hidden","true");
+ // No solicitamos el anverso hasta iniciar la partida; el nombre permanece oculto para tecnologías de asistencia.
+ frente.appendChild(imagen(arcano.imagen,""));
+ interior.append(dorso,frente);boton.appendChild(interior);
+ const etiqueta=document.createElement("span");etiqueta.className="etiqueta-carta";etiqueta.textContent="Carta "+(i+1);
+ puesto.append(boton,etiqueta);
+ boton.addEventListener("click",()=>revelar(i,boton,etiqueta));
+ return puesto;
+}
+function crearLectura(arcano,orden){
+ const tema=porId("tema").value;
+ const panel=document.createElement("article");panel.className="panel-resultado";
+ const foto=imagen(arcano.imagen,arcano.nombre,"resultado-img");
+ const texto=document.createElement("div");
+ const pos=document.createElement("div");pos.className="posicion";pos.textContent=modo===1?"Carta del día":posiciones[orden].nombre;
+ const h=document.createElement("h3");h.textContent=arcano.nombre;
+ const significado=document.createElement("p");significado.textContent=arcano.mensaje;
+ texto.append(pos,h,significado);
+ if(modo===3){
+  const contexto=document.createElement("p");contexto.className="tema-texto";contexto.textContent=posiciones[orden].guia;texto.appendChild(contexto);
+ }
+ if(tema!=="general"){
+  const enfoque=document.createElement("p");enfoque.className="tema-texto";
+  enfoque.textContent=temas[tema]+": "+arcano[tema];
+  texto.appendChild(enfoque);
+ }
+ const consejo=document.createElement("p");consejo.className="consejo";
+ const fuerte=document.createElement("strong");fuerte.textContent=modo===1?"Consejo del día: ":"Consejo: ";
+ consejo.append(fuerte,document.createTextNode(arcano.consejo));texto.appendChild(consejo);
+ panel.append(foto,texto);return panel;
+}
+function revelar(indice,boton,etiqueta){
+ if(elegidas.includes(indice)||elegidas.length>=modo)return;
+ const orden=elegidas.length; elegidas.push(indice);
+ const carta=cartas[indice];
+ boton.classList.add("girada");boton.disabled=true;
+ boton.setAttribute("aria-label",carta.nombre);
+ etiqueta.textContent=(modo===1?"Tu carta":posiciones[orden].nombre)+" · "+carta.nombre;
+ porId("resultado").hidden=false;
+ porId("titulo-resultado").textContent=modo===1?"Tu mensaje":"Tu tirada · "+elegidas.length+" de 3";
+ porId("lecturas").appendChild(crearLectura(carta,orden));
+ if(elegidas.length===modo){
+  porId("tablero").querySelectorAll(".carta").forEach((b,i)=>{
+   b.disabled=true;
+   if(!elegidas.includes(i))b.classList.add("no-elegida");
+  });
+ }
+ actualizarProgreso();
+}
+function barajar(){
+ elegidas=[];cartas=azarBarajado();
+ porId("tablero").replaceChildren(...cartas.map(crearCarta));
+ porId("resultado").hidden=true;porId("lecturas").replaceChildren();
+ porId("titulo-resultado").textContent=modo===1?"Tu mensaje":"Tu tirada";
+ porId("titulo-tirada").textContent=modo===1?"Tu carta del día":"Pasado, presente y futuro";
+ porId("instruccion").textContent=modo===1?"Respira, conecta con tu intuición y elige una carta.":"Elige tres cartas de las cinco. La primera será el pasado, la segunda el presente y la tercera un posible camino futuro.";
+ porId("modo-uno").setAttribute("aria-pressed",String(modo===1));
+ porId("modo-tres").setAttribute("aria-pressed",String(modo===3));
+ actualizarProgreso();actualizarWhatsApp();
+}
+porId("modo-uno").addEventListener("click",()=>{if(modo!==1){modo=1;barajar();}});
+porId("modo-tres").addEventListener("click",()=>{if(modo!==3){modo=3;barajar();}});
+porId("tema").addEventListener("change",()=>{if(elegidas.length)barajar();else actualizarWhatsApp();});
+porId("reiniciar").addEventListener("click",barajar);
 barajar();
 </script>
 </body>
