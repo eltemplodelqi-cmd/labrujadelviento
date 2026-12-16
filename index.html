@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Bruja del Viento | Tarot, Magia y Rituales</title>
-<meta name="description" content="Tarot personalizado, magia natural, rituales y espiritualidad con Alejandra. Solicita tu tirada gratuita.">
+<meta name="description" content="Tarot interactivo gratis con 78 cartas: carta del día y tirada de tres cartas. Consultas personalizadas, magia natural y rituales con Alejandra.">
 
 <style>
 :root {
@@ -256,6 +256,31 @@ footer small { color: #e5dfd1; }
   .tarjeta, .boton { transition: none; }
   .tarjeta:hover { transform: none; }
 }
+
+/* Tarot interactivo destacado */
+.tarot-destacado{margin:23px 0 15px}
+.boton.boton-tarot{background:#c6a66b;color:#14251d;font-weight:bold;font-size:17px;padding:16px 24px;line-height:1.35;box-shadow:0 6px 16px #14251d25;max-width:100%;margin:5px 0}
+.boton.boton-tarot:hover{background:#dfc184}
+.hero .tarot-resumen{font-size:15px;line-height:1.6;margin:8px 0 15px;color:#294936}
+.tarot-interactivo{background:radial-gradient(ellipse at 20% 50%,#345441,#14251d 74%);color:var(--crema);padding:48px 6%;border-top:1px solid #c6a66b;border-bottom:1px solid #c6a66b}
+.tarot-interactivo-contenido{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:center;gap:40px;max-width:1100px;margin:auto}
+.tarot-visual{display:flex;align-items:center;justify-content:center;min-width:0;padding:16px 5px}
+.tarot-visual img{width:30%;max-width:148px;height:auto;aspect-ratio:3/5;object-fit:contain;display:block;border-radius:10px;border:1px solid #c6a66b;box-shadow:0 12px 26px #0007}
+.tarot-visual img:first-child{transform:rotate(-9deg) translateX(9px)}
+.tarot-visual img:nth-child(2){z-index:1;transform:translateY(-8px)}
+.tarot-visual img:last-child{transform:rotate(9deg) translateX(-9px)}
+.tarot-presentacion{text-align:left;min-width:0}
+.tarot-presentacion h2{color:#dfc184;font-size:clamp(28px,3.8vw,40px);line-height:1.2;margin:0 0 12px}
+.tarot-presentacion>p{margin:10px 0;line-height:1.55}
+.tarot-modalidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+.tarot-modalidades>div{background:#f7f2e80b;border:1px solid #a48b5d;border-radius:10px;padding:12px 13px}
+.tarot-modalidades h3{font-size:18px;font-weight:normal;color:#dfc184;line-height:1.3;margin:0 0 6px}
+.tarot-modalidades p{font-size:14px;line-height:1.5;margin:0}
+.tarot-temas{font-size:14px;color:#e3d6b7}
+.tarot-nota{font-size:13px;color:#e6decb}
+@media(max-width:760px){.tarot-interactivo-contenido{grid-template-columns:1fr;gap:16px}.tarot-visual{max-width:330px;margin:0 auto;width:100%;padding:12px 0}.tarot-presentacion{text-align:center}.tarot-modalidades{text-align:left}.boton.boton-tarot{font-size:15px;padding:14px 18px}}
+@media(max-width:360px){.tarot-modalidades{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -290,17 +315,44 @@ footer small { color: #e5dfd1; }
 
     <p>Soy Alejandra y te atenderé personalmente.</p>
 
-    <a class="boton" href="#gratis">Solicita tu tirada gratuita</a>
+    <div class="tarot-destacado">
+      <a class="boton boton-tarot" href="tarot-interactivo.html">☾ TAROT INTERACTIVO GRATIS ☽</a>
+      <p class="tarot-resumen"><strong>Elige tus tres cartas y descubre su mensaje.</strong><br>78 cartas · Carta del día o pasado, presente y futuro · Al instante.</p>
+    </div>
+
+    <a class="boton" href="#gratis">Solicita tu tirada gratuita personal</a>
     <a class="boton" href="#magia">Descubre mi magia</a>
-    <div style="margin-top:15px;">
-  <a class="boton" href="tarot-interactivo.html" style="background:#c6a66b;color:#14251d;font-weight:bold;font-size:18px;padding:16px 25px;">
-    ☾ JUEGA GRATIS · DESCUBRE TU CARTA ☽
-  </a>
-</div>
   </div>
 
   <img src="logo.jpg.png" alt="La Bruja del Viento, tarot, magia y rituales">
 </div>
+
+<section id="carta-del-dia" class="tarot-interactivo">
+  <div class="tarot-interactivo-contenido">
+    <div class="tarot-visual" aria-hidden="true">
+      <img src="reverso.jpg" alt="" width="300" height="500" loading="lazy">
+      <img src="reverso.jpg" alt="" width="300" height="500" loading="lazy">
+      <img src="reverso.jpg" alt="" width="300" height="500" loading="lazy">
+    </div>
+    <div class="tarot-presentacion">
+      <h2>Elige tus cartas y descubre su mensaje</h2>
+      <p>Conecta con tu intuición y gira las cartas de nuestra baraja exclusiva de 78 arcanos para recibir tu interpretación al instante.</p>
+      <div class="tarot-modalidades">
+        <div>
+          <h3>☾ Carta del día</h3>
+          <p>Una carta, un mensaje y un consejo para hoy.</p>
+        </div>
+        <div>
+          <h3>✧ Tirada de tres cartas</h3>
+          <p>Pasado, presente y posibles caminos futuros.</p>
+        </div>
+      </div>
+      <p class="tarot-temas">Amor y relaciones · Trabajo y dinero · Futuro · Consulta general</p>
+      <a class="boton boton-tarot" href="tarot-interactivo.html">JUEGA GRATIS AHORA</a>
+      <p class="tarot-nota">Sin registro, sin esperas. Lecturas simbólicas automáticas para tu reflexión personal.</p>
+    </div>
+  </div>
+</section>
 
 <section id="gratis">
   <span class="etiqueta">TU PRIMER ENCUENTRO</span>
@@ -348,25 +400,7 @@ footer small { color: #e5dfd1; }
   <p style="font-size:14px;">Atención personalizada por WhatsApp, según disponibilidad.</p>
 
 </section>
-<section id="carta-del-dia" style="text-align:center;background:#20382c;color:#f7f2e8;padding:45px 20px;">
-
-  <p style="color:#c6a66b;">☾ ✦ TAROT INTERACTIVO ✦ ☽</p>
-
-  <h2 style="color:#c6a66b;">Descubre tu carta del día</h2>
-
-  <p>Respira profundamente, conecta con tu intuición y deja que una carta te inspire.</p>
-
-  <img src="reverso.jpg" alt="Baraja de La Bruja del Viento" style="width:160px;border-radius:12px;margin:20px auto;display:block;">
-
-  <p>Elige tu carta, gírala y descubre su mensaje al instante.</p>
-
-  <a class="boton" href="tarot-interactivo.html" style="background:#c6a66b;color:#14251d;">
-    DESCUBRE TU CARTA GRATIS
-  </a>
-
-  <p style="font-size:14px;">Sin registro. Sin esperas. Totalmente gratis.</p>
-
-</section><section id="tarot" class="oscuro">
+<section id="tarot" class="oscuro">
 
   <span class="etiqueta">ESCUCHA TU INTUICIÓN</span>
 
