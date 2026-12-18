@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tienda esotérica | La Bruja del Viento</title>
-<meta name="description" content="Descubre la tienda esotérica de La Bruja del Viento. Cuadernos de tarot y una futura colección de complementos artesanales.">
+<meta name="description" content="Descubre la tienda esotérica de La Bruja del Viento. Cuaderno de tarot y Susurros del Viento, una próxima colección de saquitos artesanales.">
 <style>
 :root{--ink:#20382c;--deep:#14251d;--gold:#c6a66b;--cream:#f7f2e8;--paper:#fffdf8}
 *{box-sizing:border-box}
@@ -58,6 +58,25 @@ footer small{display:block;color:#ddd5c5;max-width:700px;margin:12px auto;font-s
 @media(max-width:720px){.hero{padding:42px 20px}.wrap{padding:0 18px}.collection{padding:32px 0 44px}.product{grid-template-columns:1fr}.product-visual{padding:23px}.product-visual img{width:min(100%,240px);max-height:340px}.product-info{padding:24px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:flex-start}.button{width:100%}}
 @media(max-width:420px){.categories{grid-template-columns:1fr}.section-title{display:block}.section-title span{display:block;margin-top:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.susurros{border-top:1px solid #d5c29a;padding:44px 0 52px}
+.susurros-intro{max-width:780px;margin:0 0 24px}
+.susurros-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.susurros-card{width:calc((100% - 40px)/3);min-width:0;background:var(--paper);border:1px solid #d6c39b;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #20382c10;display:flex;flex-direction:column}
+.susurros-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.susurros-copy{padding:21px 23px 24px;flex:1}
+.susurros-copy h3{font-size:27px;color:var(--ink);margin:0 0 8px}
+.susurros-copy p{margin:0 0 11px;line-height:1.55}
+.susurros-copy .materials{font-size:14px;color:#52634f;margin-bottom:0}
+.susurros-presentation{display:grid;grid-template-columns: minmax(0,.66fr) minmax(0,1.34fr);gap:22px;align-items:center;margin-top:27px;background:var(--paper);border:1px solid #d6c39b;border-radius:16px;overflow:hidden}
+.susurros-presentation img{display:block;width:100%;height:100%;max-height:360px;object-fit:cover}
+.susurros-presentation div{padding:24px 28px 24px 0}
+.susurros-presentation h3{font-size:27px}
+.susurros-presentation p{margin:10px 0 0}
+.susurros-note{color:#536451;font-size:14px;max-width:740px;margin:15px auto 0;text-align:center}
+.hero .collection-link{margin-top:22px}
+@media(max-width:850px){.susurros-card{width:calc((100% - 20px)/2)}}
+@media(max-width:560px){.susurros{padding:34px 0 40px}.susurros-card{width:100%;max-width:420px}.susurros-presentation{grid-template-columns:1fr;gap:0}.susurros-presentation img{max-height:400px}.susurros-presentation div{padding:22px}.susurros-copy{padding:20px}.susurros-copy h3{font-size:25px}}
 </style>
 </head>
 <body>
@@ -78,6 +97,7 @@ footer small{display:block;color:#ddd5c5;max-width:700px;margin:12px auto;font-s
   <div class="ornament" aria-hidden="true">☾ ✧ ☽</div>
   <h1>Tienda esotérica</h1>
   <p>Un rincón para el tarot, los pequeños rituales y los objetos que acompañan tu camino espiritual.</p>
+  <a class="button gold collection-link" href="#susurros-del-viento">Descubre Susurros del Viento</a>
 </section>
 <div class="wrap">
   <section class="collection" aria-labelledby="coleccion">
@@ -105,12 +125,69 @@ footer small{display:block;color:#ddd5c5;max-width:700px;margin:12px auto;font-s
       </div>
     </article>
   </section>
+  <section class="susurros" id="susurros-del-viento" aria-labelledby="susurros-titulo">
+    <div class="section-title">
+      <h2 id="susurros-titulo">Susurros del Viento</h2>
+      <span>Próximamente</span>
+    </div>
+    <p class="susurros-intro">Estoy preparando mi primera colección de saquitos artesanales de intención. Cinco diseños inspirados en la naturaleza, con símbolos bordados o pintados a mano y una pequeña tarjeta para escribir tu propia intención. Cada saquito tendrá unas medidas aproximadas de 9 × 13 cm.</p>
+    <div class="susurros-grid">
+      <article class="susurros-card">
+        <img src="susurros/proteccion.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta del saquito Protección: negro con luna y cordón dorados">
+        <div class="susurros-copy">
+          <h3>Protección</h3>
+          <p>Un recordatorio de confianza, calma y cuidado de tu espacio personal.</p>
+          <p class="materials">Negro con luna y cordón dorados.<br>Mineral opcional: Ónix negro.</p>
+        </div>
+      </article>
+      <article class="susurros-card">
+        <img src="susurros/prosperidad.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta del saquito Prosperidad: verde oliva con árbol de la vida">
+        <div class="susurros-copy">
+          <h3>Prosperidad</h3>
+          <p>Un símbolo de crecimiento, oportunidades y confianza en tus proyectos.</p>
+          <p class="materials">Verde oliva con árbol de la vida.<br>Mineral opcional: Aventurina verde.</p>
+        </div>
+      </article>
+      <article class="susurros-card">
+        <img src="susurros/amor-propio.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta del saquito Amor propio: rosa empolvado con corazón dorado">
+        <div class="susurros-copy">
+          <h3>Amor propio</h3>
+          <p>Un detalle que invita a tratarte con cariño, respeto y aceptación.</p>
+          <p class="materials">Rosa empolvado con corazón dorado.<br>Mineral opcional: Cuarzo rosa.</p>
+        </div>
+      </article>
+      <article class="susurros-card">
+        <img src="susurros/armonia.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta del saquito Armonía: lila con luna y cordón plateados">
+        <div class="susurros-copy">
+          <h3>Armonía</h3>
+          <p>Un recordatorio de serenidad, pausa y equilibrio interior.</p>
+          <p class="materials">Lila con luna y cordón plateados.<br>Mineral opcional: Amatista.</p>
+        </div>
+      </article>
+      <article class="susurros-card">
+        <img src="susurros/abre-caminos.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta del saquito Abre Caminos: lino natural con llave dorada">
+        <div class="susurros-copy">
+          <h3>Abre Caminos</h3>
+          <p>Un símbolo de nuevos comienzos y de la decisión de avanzar.</p>
+          <p class="materials">Lino natural con llave dorada.<br>Mineral opcional: Ojo de tigre.</p>
+        </div>
+      </article>
+    </div>
+    <article class="susurros-presentation">
+      <img src="susurros/presentacion.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Maqueta de la presentación en papel kraft, con saquito de Armonía y tarjeta">
+      <div>
+        <h3>Un detalle para regalar o regalarte</h3>
+        <p>La presentación prevista incluye envoltorio kraft, etiqueta del modelo y tarjeta de intención. Una pequeña pieza diseñada para acompañar tus momentos de reflexión.</p>
+        <p>La colección todavía no está a la venta. Confirmaré los materiales, las fotografías y los precios cuando estén confeccionados los primeros modelos.</p>
+      </div>
+    </article>
+    <p class="susurros-note">Imágenes conceptuales de los diseños; no son fotografías de los productos terminados. Objetos de significado simbólico.</p>
+  </section>
   <section class="upcoming" aria-labelledby="proximamente">
-    <h2 id="proximamente">Próximamente en la tienda</h2>
+    <h2 id="proximamente">Otras colecciones en preparación</h2>
     <p>Estoy preparando nuevas colecciones. Los artículos, fotografías y precios se añadirán cuando estén disponibles.</p>
     <ul class="categories">
       <li><span aria-hidden="true">✦</span>Amuletos y talismanes</li>
-      <li><span aria-hidden="true">❧</span>Saquitos mágicos</li>
       <li><span aria-hidden="true">☀</span>Velas ritualizadas</li>
       <li><span aria-hidden="true">◇</span>Minerales y piedras</li>
       <li><span aria-hidden="true">☾</span>Tarot y complementos</li>
