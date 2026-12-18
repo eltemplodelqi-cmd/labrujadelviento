@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda esotérica | La Bruja del Viento</title>
+<meta name="description" content="Descubre la tienda esotérica de La Bruja del Viento. Cuadernos de tarot y una futura colección de complementos artesanales.">
+<style>
+:root{--ink:#20382c;--deep:#14251d;--gold:#c6a66b;--cream:#f7f2e8;--paper:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Georgia,serif;line-height:1.6}
+a{color:inherit}
+header{background:var(--deep);color:var(--gold);text-align:center;padding:26px 20px 19px}
+.brand{font-size:clamp(30px,5vw,46px);text-decoration:none;display:inline-block;line-height:1.2}
+.brand-symbol{font-size:27px;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin-top:22px}
+nav a{font-size:16px;text-decoration:none;color:var(--cream);padding:3px 0}
+nav a:hover,nav a[aria-current]{color:#e6c684}
+nav a[aria-current]{border-bottom:1px solid var(--gold);font-weight:bold}
+.hero{background:radial-gradient(ellipse at 82% 25%,#3a5841,#20382c 52%,#172b21 100%);color:var(--cream);text-align:center;padding:55px 20px 52px;border-bottom:1px solid var(--gold)}
+.hero h1{font-size:clamp(37px,6vw,68px);font-weight:normal;line-height:1.05;margin:0 0 15px;color:#e5c789}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:640px;margin:0 auto}
+.ornament{color:var(--gold);letter-spacing:13px;font-size:23px;margin-bottom:12px}
+.wrap{max-width:1120px;margin:auto;padding:0 25px}
+.collection{padding:42px 0 56px}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:19px;border-bottom:1px solid #d5c29a;padding-bottom:13px}
+h2{font-weight:normal;font-size:clamp(27px,4vw,36px);line-height:1.2;margin:0}
+.section-title span{font-size:14px;color:#536451}
+.product{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);background:var(--paper);border:1px solid #d6c39b;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #20382c15}
+.product-visual{margin:0;display:grid;place-items:center;padding:32px;background:radial-gradient(ellipse at center,#f1e7d0,#e1e2d5);min-height:100%}
+.product-visual img{display:block;width:min(100%,310px);height:auto;max-height:438px;object-fit:contain;filter:drop-shadow(0 13px 15px #172b2135);border-radius:8px}
+.product-info{padding:clamp(26px,4vw,47px)}
+.kind{font-family:Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#775d2c;margin:0 0 10px}
+h3{font-size:clamp(25px,3vw,34px);line-height:1.16;margin:0;font-weight:normal}
+.product-info p{margin:13px 0}
+.product-info ul{padding-left:20px;margin:17px 0}
+.product-info li{padding:2px 0}
+.price{font-size:39px;font-weight:bold;line-height:1.1;margin:18px 0 12px!important;color:#294936}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;background:var(--ink);color:#fffdf7;border:1px solid var(--gold);border-radius:8px;padding:13px 22px;font-size:16px;font-weight:bold;min-height:48px;line-height:1.3}
+.button:hover{background:#365541}
+.button.gold{background:var(--gold);color:var(--deep)}
+.button.gold:hover{background:#dec186}
+.product-info .detail{font-size:13px;color:#55614e;margin:13px 0 0}
+.upcoming{border-top:1px solid #d5c29a;padding:44px 0 54px}
+.upcoming h2{margin-bottom:10px}
+.upcoming p{max-width:690px;margin:0 0 24px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;list-style:none;padding:0;margin:0}
+.categories li{padding:18px 18px;background:#fffdf8;border:1px solid #dac9a4;border-radius:11px;font-size:17px;display:flex;align-items:center;gap:12px;line-height:1.4}
+.categories li span{color:#8e713a;font-size:24px}
+.contact{background:var(--deep);color:var(--cream);text-align:center;padding:42px 22px}
+.contact h2{color:#e5c789;margin-bottom:10px}
+.contact p{margin:0 auto 18px;max-width:600px}
+footer{text-align:center;background:#101e17;color:#d9bd81;padding:26px 20px 32px}
+footer a{color:var(--cream);text-decoration:none}
+footer small{display:block;color:#ddd5c5;max-width:700px;margin:12px auto;font-size:12px}
+:focus-visible{outline:3px solid #aa843c;outline-offset:4px}
+@media(max-width:720px){.hero{padding:42px 20px}.wrap{padding:0 18px}.collection{padding:32px 0 44px}.product{grid-template-columns:1fr}.product-visual{padding:23px}.product-visual img{width:min(100%,240px);max-height:340px}.product-info{padding:24px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:flex-start}.button{width:100%}}
+@media(max-width:420px){.categories{grid-template-columns:1fr}.section-title{display:block}.section-title span{display:block;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-symbol" aria-hidden="true">☾ ✦ ☽</div>
+  <a class="brand" href="index.html">La Bruja del Viento</a>
+  <nav aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="tarot-interactivo.html">Tarot interactivo gratis</a>
+    <a href="index.html#tarot">Consultas</a>
+    <a href="index.html#magia">Trabajos de magia</a>
+    <a href="tienda.html" aria-current="page">Tienda esotérica</a>
+    <a href="index.html#contacto">Contacto</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="ornament" aria-hidden="true">☾ ✧ ☽</div>
+  <h1>Tienda esotérica</h1>
+  <p>Un rincón para el tarot, los pequeños rituales y los objetos que acompañan tu camino espiritual.</p>
+</section>
+<div class="wrap">
+  <section class="collection" aria-labelledby="coleccion">
+    <div class="section-title">
+      <h2 id="coleccion">Cuadernos y guías</h2>
+      <span>Producto disponible</span>
+    </div>
+    <article class="product">
+      <figure class="product-visual">
+        <img src="Tarot_2027_Cuaderno_Portada.jpg" width="310" height="438" alt="Portada del cuaderno Tarot 2027: Mi camino de transformación, de El Templo del Qi">
+      </figure>
+      <div class="product-info">
+        <p class="kind">Cuaderno digital · PDF</p>
+        <h3>Tarot 2027<br>Mi camino de transformación</h3>
+        <p>Un cuaderno personal para escribir tus intenciones y reflexionar sobre tu evolución durante cada mes de 2027.</p>
+        <ul>
+          <li>45 páginas en formato A5 e índice interactivo.</li>
+          <li>178 campos rellenables para tus reflexiones.</li>
+          <li>Para utilizar con un lector PDF compatible o imprimir.</li>
+          <li>No necesitas conocimientos previos de tarot.</li>
+        </ul>
+        <p class="price">5 €</p>
+        <a class="button" href="https://pay.hotmart.com/N109003788E" target="_blank" rel="noopener noreferrer">Comprar y descargar en Hotmart</a>
+        <p class="detail">Compra digital a través de Hotmart. Si después reservas tu lectura anual Tarot 2027, te descontaré los 5 € del precio de la lectura.</p>
+      </div>
+    </article>
+  </section>
+  <section class="upcoming" aria-labelledby="proximamente">
+    <h2 id="proximamente">Próximamente en la tienda</h2>
+    <p>Estoy preparando nuevas colecciones. Los artículos, fotografías y precios se añadirán cuando estén disponibles.</p>
+    <ul class="categories">
+      <li><span aria-hidden="true">✦</span>Amuletos y talismanes</li>
+      <li><span aria-hidden="true">❧</span>Saquitos mágicos</li>
+      <li><span aria-hidden="true">☀</span>Velas ritualizadas</li>
+      <li><span aria-hidden="true">◇</span>Minerales y piedras</li>
+      <li><span aria-hidden="true">☾</span>Tarot y complementos</li>
+    </ul>
+  </section>
+</div>
+<section class="contact">
+  <h2>¿Tienes alguna pregunta?</h2>
+  <p>Escríbeme y te atenderé personalmente.</p>
+  <a class="button gold" href="https://wa.me/34673790307?text=Hola%2C%20Alejandra.%20Vengo%20de%20la%20tienda%20esot%C3%A9rica%20de%20La%20Bruja%20del%20Viento.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
+</section>
+</main>
+<footer>
+  <a href="index.html">Volver a La Bruja del Viento</a>
+  <small>Los productos esotéricos y el tarot se ofrecen como herramientas de reflexión y prácticas simbólicas, sin prometer resultados.</small>
+  © 2026 La Bruja del Viento
+</footer>
+</body>
+</html>
