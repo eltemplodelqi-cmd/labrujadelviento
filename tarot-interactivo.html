@@ -921,183 +921,145 @@ function revelar(indice,boton,etiqueta){
  porId("lecturas").appendChild(crearLectura(carta,orden));
 if(modo===3 && elegidas.length===3){
 
-  const tirada=elegidas.map(i=>cartas[i]);
-  const tema=porId("tema").value;
+const [pasado,presente,futuro]=elegidas.map(i=>cartas[i]);
+const tema=porId("tema").value;
 
-  const normalizar=s=>s.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function energia(carta){
+  const n=carta.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
-  function analizar(c){
-    const n=normalizar(c.nombre);
+  if(/torre|muerte|rueda|juicio|loco|ocho de copas/.test(n))
+    return "cambio";
 
-    const grupos={
-      apertura:["loco","mago","emperatriz","enamorados","carro","estrella","sol","mundo"],
-      bloqueo:["colgado","diablo","luna"],
-      cambio:["muerte","torre","rueda de la fortuna","juicio"],
-      equilibrio:["sacerdotisa","papisa","emperador","papa","hierofante","sumo sacerdote","justicia","ermitaño","ermitano","fuerza","templanza"]
-    };
+  if(/diablo|luna|colgado|tres de espadas|cinco de|siete de espadas|ocho de espadas|nueve de espadas|diez de espadas|diez de bastos/.test(n))
+    return "bloqueo";
 
-    for(const [tipo,nombres] of Object.entries(grupos)){
-      if(nombres.some(x=>n===x||n==="el "+x||n==="la "+x||n==="los "+x)){
-        return {tipo,palo:"mayor"};
-      }
-    }
+  if(/sol|estrella|mundo|emperatriz|enamorados|as de|dos de copas|cuatro de bastos|seis de bastos|nueve de copas|diez de copas|diez de oros/.test(n))
+    return "apertura";
 
-    const palo=["copas","espadas","bastos","oros"]
-      .find(x=>n.includes(x))||"mayor";
+  if(/carro|mago|caballero de bastos|rey de bastos|reina de bastos/.test(n))
+    return "accion";
 
-    const rango=n.split(" de ")[0];
+  if(/ermita|sacerdotisa|cuatro de espadas|dos de espadas|siete de copas/.test(n))
+    return "reflexion";
 
-    const valores={
-      copas:["apertura","apertura","apertura","bloqueo","bloqueo","equilibrio","bloqueo","cambio","apertura","apertura"],
-      espadas:["apertura","bloqueo","bloqueo","equilibrio","bloqueo","cambio","bloqueo","bloqueo","bloqueo","cambio"],
-      bastos:["apertura","equilibrio","apertura","apertura","bloqueo","apertura","bloqueo","cambio","bloqueo","bloqueo"],
-      oros:["apertura","equilibrio","apertura","bloqueo","bloqueo","equilibrio","equilibrio","equilibrio","apertura","apertura"]
-    };
+  return "equilibrio";
+}
 
-    const numeros=["as","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez"];
-    let numero=numeros.indexOf(rango);
+const a=energia(pasado);
+const b=energia(presente);
+const c=energia(futuro);
 
-    if(numero<0 && /^\d+$/.test(rango)){
-      numero=Number(rango)-1;
-    }
+let mensaje="";
+let consejo="";
 
-    let tipo="equilibrio";
-
-    if(valores[palo] && numero>=0 && numero<10){
-      tipo=valores[palo][numero];
-    }else if(rango==="sota"||rango==="caballero"){
-      tipo="apertura";
-    }
-
-    return {tipo,palo};
-  }
-
-  const [a,b,c]=tirada.map(analizar);
-
-  const enfoques={
-    general:"tu situacion personal",
-    amor:"tu vida sentimental",
-    trabajo:"tu situacion laboral y economica",
-    futuro:"la direccion que deseas dar a tu vida"
-  };
-
-  const enfoque=enfoques[tema]||enfoques.general;
-
-  let mensaje="";
-  let tendencia="";
-
-  if(c.tipo==="apertura"){
-    if(a.tipo==="bloqueo"||b.tipo==="bloqueo"){
-      mensaje="La combinacion refleja una oportunidad de superar una etapa de dificultades. Lo que ahora parece detenido no tiene por que definir tu camino. El cambio pasa por reconocer aquello que te limita y abrirte a nuevas posibilidades.";
-      tendencia="Favorable, condicionada a superar los bloqueos actuales.";
-    }else if(a.tipo==="cambio"||b.tipo==="cambio"){
-      mensaje="La lectura refleja un proceso de renovacion. Los cambios experimentados pueden convertirse en una oportunidad para construir algo diferente, siempre que no intentes recuperar exactamente aquello que ha quedado atras.";
-      tendencia="Favorable hacia una nueva etapa.";
-    }else{
-      mensaje="Existe una continuidad constructiva entre lo vivido y las posibilidades que se abren. La lectura invita a aprovechar los recursos y aprendizajes adquiridos para consolidar aquello que realmente deseas.";
-      tendencia="Favorable al crecimiento y la consolidacion.";
-    }
-  }else if(c.tipo==="bloqueo"){
-    if(b.tipo==="bloqueo"){
-      mensaje="La combinacion muestra una dificultad que podria mantenerse si continuas afrontando la situacion de la misma manera. El mensaje principal es reconocer los patrones que se repiten y evitar tomar decisiones desde el miedo o la frustracion.";
-      tendencia="Complicada mientras persistan los bloqueos.";
-    }else{
-      mensaje="Aunque existen recursos para avanzar, la lectura invita a actuar con prudencia. No conviene confundir una oportunidad presente con una garantia de exito. Es importante revisar las expectativas antes de comprometerte.";
-      tendencia="Mixta, con necesidad de prudencia.";
-    }
-  }else if(c.tipo==="cambio"){
-    if(a.tipo==="bloqueo"||b.tipo==="bloqueo"){
-      mensaje="La tirada sugiere que mantener la situacion tal como esta puede resultar poco constructivo. El mensaje conjunto invita a romper con viejos patrones y aceptar que avanzar puede requerir un cambio importante de perspectiva.";
-    }else{
-      mensaje="La combinacion refleja una etapa de transicion. Lo que has construido puede servir de base para una nueva direccion, pero sera necesario adaptarte y dejar espacio a posibilidades diferentes.";
-    }
-    tendencia="Transformacion y cambio de rumbo.";
+if(c==="apertura"){
+  if(a==="bloqueo" || b==="bloqueo"){
+    mensaje="Aunque hayas atravesado momentos difíciles, esta combinación invita a mirar hacia delante con esperanza. No necesitas seguir arrastrando aquello que te ha limitado. Existe la posibilidad de construir una etapa más satisfactoria si te permites cambiar tu manera de afrontar la situación.";
+  }else if(a==="cambio" || b==="cambio"){
+    mensaje="Los cambios pueden ayudarte a descubrir posibilidades que antes no contemplabas. La lectura invita a dejar atrás lo que ya no encaja contigo y aprovechar esta oportunidad para comenzar una etapa diferente.";
   }else{
-    if(a.tipo==="bloqueo"||b.tipo==="bloqueo"){
-      mensaje="La lectura invita a recuperar estabilidad antes de buscar resultados inmediatos. Las dificultades pueden afrontarse mejor mediante decisiones conscientes, paciencia y una revision de tus prioridades.";
-    }else{
-      mensaje="El mensaje conjunto favorece la consolidacion antes que los cambios impulsivos. Conviene fortalecer aquello que funciona y construir desde la experiencia, sin precipitar los acontecimientos.";
-    }
-    tendencia="Estabilidad progresiva y necesidad de equilibrio.";
+    mensaje="La combinación de tus cartas sugiere un momento constructivo. Tienes la oportunidad de fortalecer aquello que deseas y avanzar hacia una mayor estabilidad, especialmente si confías en tus capacidades y actúas con coherencia.";
   }
-
-  const palos=["copas","espadas","bastos","oros"];
-  const influencias={
-    copas:"El componente emocional tiene especial importancia. Conviene distinguir entre lo que deseas y lo que realmente estas viviendo.",
-    espadas:"Predomina la actividad mental. Evita que las dudas y las interpretaciones precipitadas condicionen tus decisiones.",
-    bastos:"Predomina la necesidad de actuar. Canaliza tu impulso hacia objetivos concretos sin precipitarte.",
-    oros:"La lectura concede especial importancia a la estabilidad, los hechos y las decisiones practicas."
-  };
-
-  let situacion="";
-  const mayores=[a,b,c].filter(x=>x.palo==="mayor").length;
-
-  if(mayores>=2){
-    situacion="La presencia de varios arcanos mayores invita a contemplar esta situacion como una etapa de aprendizaje y evolucion personal.";
+}else if(c==="bloqueo"){
+  if(b==="bloqueo"){
+    mensaje="Tus cartas invitan a reconocer una situación que podría estar repitiéndose. Insistir en resolverla de la misma manera quizá no sea lo más conveniente. Antes de avanzar, necesitas identificar qué te limita y qué puedes cambiar.";
   }else{
-    const dominante=palos.find(p=>
-      [a,b,c].filter(x=>x.palo===p).length>=2
-    );
-
-    situacion=dominante?influencias[dominante]:
-      "La combinacion invita a equilibrar emociones, pensamientos y acciones antes de decidir.";
+    mensaje="Aunque tengas motivos para avanzar, conviene no precipitarte. Esta combinación invita a observar aquello que podrías estar pasando por alto y a proteger tu tranquilidad antes de tomar decisiones importantes.";
   }
+}else if(c==="cambio"){
+  mensaje="La lectura habla de una etapa de transformación. Lo que antes tenía sentido puede estar dejando paso a nuevas prioridades. No tienes por qué aferrarte a una situación únicamente porque te resulte conocida. Permítete explorar otras posibilidades.";
+}else if(c==="accion"){
+  mensaje="Tus cartas sugieren que esperar pasivamente quizá no sea suficiente. Aprovecha lo aprendido y toma la iniciativa con una dirección clara. El siguiente paso debe responder a tus verdaderas necesidades, no a la presión de otras personas.";
+}else if(c==="reflexion"){
+  mensaje="No necesitas tener todas las respuestas en este momento. La combinación invita a detenerte, observar la situación desde otra perspectiva y distinguir entre tus deseos, tus temores y lo que realmente está sucediendo.";
+}else{
+  mensaje="La lectura invita a construir desde la calma y la experiencia. Más que buscar cambios inmediatos, puede ser un buen momento para fortalecer tus bases y recuperar el equilibrio necesario para avanzar.";
+}
 
-  const consejos={
-    amor:{
-      apertura:"Abrete al dialogo y observa si existe reciprocidad entre los sentimientos y los hechos.",
-      bloqueo:"No fuerces respuestas ni confundas el deseo con la realidad. Respeta tus limites.",
-      cambio:"Revisa que patrones sentimentales necesitas dejar atras para construir relaciones mas sanas.",
-      equilibrio:"Busca reciprocidad, comunicacion y estabilidad sin renunciar a tus necesidades."
-    },
-    trabajo:{
-      apertura:"Aprovecha las oportunidades que puedas comprobar y transforma tus ideas en acciones concretas.",
-      bloqueo:"Revisa tus recursos y evita compromisos economicos precipitados.",
-      cambio:"Valora nuevas alternativas y prepara los cambios antes de tomar decisiones importantes.",
-      equilibrio:"Organiza tus prioridades y fortalece tus recursos con paciencia."
-    },
-    general:{
-      apertura:"Da un paso consciente hacia aquello que deseas construir.",
-      bloqueo:"Identifica lo que puedes cambiar y evita decidir desde el miedo.",
-      cambio:"Permite que tus aprendizajes te ayuden a elegir una direccion diferente.",
-      equilibrio:"Recupera tu equilibrio y avanza sin exigirte resultados inmediatos."
-    }
-  };
+if(b==="accion"){
+  mensaje+=" Tu iniciativa puede ser importante, siempre que no confundas actuar con precipitarte.";
+}else if(b==="bloqueo"){
+  mensaje+=" Presta especial atención a aquello que actualmente te genera inseguridad o malestar.";
+}else if(b==="reflexion"){
+  mensaje+=" Escuchar tus propias necesidades te ayudará a elegir con mayor claridad.";
+}
 
-  const consejo=(consejos[tema]||consejos.general)[c.tipo];
-
-  const conclusion=document.createElement("article");
-  conclusion.style.cssText="grid-column:1/-1;background:#20382c;border:1px solid #dfc184;border-radius:14px;padding:24px;margin-top:20px;text-align:left;color:#f7f2e8;";
-
-  const titulo=document.createElement("h2");
-  titulo.textContent="✦ Conclusion de tu tirada ✦";
-  titulo.style.textAlign="center";
-  conclusion.appendChild(titulo);
-
-  function apartado(nombre,texto){
-    const h=document.createElement("h3");
-    h.textContent=nombre;
-    const p=document.createElement("p");
-    p.textContent=texto;
-    conclusion.append(h,p);
+const consejos={
+  general:{
+    apertura:"Confía en tus capacidades y da un paso hacia aquello que deseas construir.",
+    bloqueo:"No fuerces las situaciones. Identifica qué necesitas cambiar y establece tus límites.",
+    cambio:"Deja espacio para lo nuevo sin sentir que debes resolverlo todo hoy.",
+    accion:"Toma la iniciativa, pero actúa con una intención clara.",
+    reflexion:"Escúchate antes de tomar una decisión.",
+    equilibrio:"Avanza poco a poco y protege tu bienestar."
+  },
+  amor:{
+    apertura:"Permítete disfrutar del amor sin olvidar tus propias necesidades. Observa los hechos y la reciprocidad.",
+    bloqueo:"No confundas el amor con la necesidad de mantener una relación a cualquier precio.",
+    cambio:"Reflexiona sobre qué tipo de relación deseas construir a partir de ahora.",
+    accion:"Expresa lo que sientes con sinceridad, respetando también las decisiones de la otra persona.",
+    reflexion:"Antes de buscar respuestas en otra persona, escucha lo que tú necesitas.",
+    equilibrio:"Busca una relación basada en el respeto, la comunicación y la confianza mutua."
+  },
+  trabajo:{
+    apertura:"Aprovecha las oportunidades reales y organiza tus próximos pasos.",
+    bloqueo:"Revisa tus compromisos y evita tomar decisiones económicas precipitadas.",
+    cambio:"Explora nuevas alternativas antes de abandonar aquello que te proporciona estabilidad.",
+    accion:"Define un objetivo profesional concreto y prepara un plan para alcanzarlo.",
+    reflexion:"Analiza tus opciones laborales antes de comprometerte.",
+    equilibrio:"Organiza tus recursos y fortalece tu estabilidad profesional."
+  },
+  futuro:{
+    apertura:"Abre espacio a nuevas posibilidades y trabaja en aquello que depende de ti.",
+    bloqueo:"Reconoce los obstáculos antes de decidir cómo continuar.",
+    cambio:"Acepta que cambiar de dirección también puede ser una forma de avanzar.",
+    accion:"Convierte tus deseos en pequeños pasos concretos.",
+    reflexion:"Date tiempo para descubrir qué camino encaja mejor contigo.",
+    equilibrio:"Construye tu futuro con paciencia y decisiones conscientes."
   }
+};
 
-  apartado("Mensaje global","En relacion con "+enfoque+", "+mensaje.charAt(0).toLowerCase()+mensaje.slice(1));
-  apartado("Situacion actual",situacion);
-  apartado("Tendencia de la tirada",tendencia);
-  apartado("Mi consejo para ti",consejo);
+consejo=(consejos[tema]||consejos.general)[c];
 
-  const nota=document.createElement("p");
-  nota.textContent="Esta lectura simbolica automatica es una orientacion para reflexionar, no una prediccion ni una consulta personal.";
-  nota.style.cssText="font-size:13px;opacity:.8;";
-  conclusion.appendChild(nota);
+const conclusion=document.createElement("article");
+conclusion.style.cssText="grid-column:1/-1;background:#20382c;border:1px solid #dfc184;border-radius:14px;padding:24px;margin-top:20px;text-align:left;color:#f7f2e8;";
 
-  const contacto=document.createElement("p");
-  contacto.textContent="Si deseas profundizar en el mensaje de tus cartas, puedo ayudarte mediante una lectura personalizada. Alejandra.";
-  conclusion.appendChild(contacto);
+const titulo=document.createElement("h2");
+titulo.textContent="✦ Conclusión de tu tirada ✦";
+titulo.style.textAlign="center";
 
-  porId("lecturas").appendChild(conclusion);
+const resumen=document.createElement("p");
+resumen.textContent=mensaje;
+
+const tituloConsejo=document.createElement("h3");
+tituloConsejo.textContent="Mi consejo para ti";
+
+const textoConsejo=document.createElement("p");
+textoConsejo.textContent=consejo;
+
+const nota=document.createElement("p");
+nota.textContent="Esta lectura simbólica automática es una orientación para reflexionar, no una predicción ni una consulta personal.";
+nota.style.cssText="font-size:13px;opacity:.8;margin-top:20px;";
+
+const contacto=document.createElement("p");
+contacto.textContent="Si necesitas comprender mejor el mensaje de tus cartas, estaré encantada de ayudarte personalmente.";
+contacto.style.marginTop="20px";
+
+const firma=document.createElement("p");
+firma.textContent="Alejandra · La Bruja del Viento";
+firma.style.cssText="font-style:italic;color:#dfc184;";
+
+const reserva=document.createElement("a");
+reserva.textContent="Reservar mi lectura personalizada";
+reserva.href="https://wa.me/34673790307?text="+encodeURIComponent("Hola Alejandra, he realizado la tirada de tres cartas en tu web y me gustaría reservar una lectura personalizada.");
+reserva.target="_blank";
+reserva.rel="noopener noreferrer";
+reserva.style.cssText="display:block;background:#dfc184;color:#14251d;padding:15px;border-radius:8px;text-align:center;text-decoration:none;font-weight:bold;margin-top:20px;";
+
+conclusion.append(titulo,resumen,tituloConsejo,textoConsejo,nota,contacto,firma,reserva);
+
+porId("lecturas").appendChild(conclusion);
+
 }
  if(elegidas.length===modo){
   porId("tablero").querySelectorAll(".carta").forEach((b,i)=>{
