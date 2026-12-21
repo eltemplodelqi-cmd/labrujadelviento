@@ -16,7 +16,7 @@ h1{font-size:clamp(28px,5vw,43px);margin:7px 0 4px;line-height:1.13}
 h2{font-size:clamp(25px,4vw,36px);margin:12px 0}
 h3{font-size:23px;margin:10px 0}
 p{line-height:1.6;margin:8px 0}
-header{margin:0 auto 20px;max-width:920px}
+header{margin:0 auto 20px;max-width:920px}f
 .brand-icon{font-size:24px;color:var(--oro)}
 .brand-sub{font-size:13px;color:#dfc184;letter-spacing:2px}
 main{max-width:1020px;margin:auto}
@@ -919,6 +919,23 @@ function revelar(indice,boton,etiqueta){
  porId("resultado").hidden=false;
  porId("titulo-resultado").textContent=modo===1?"Tu mensaje":"Tu tirada · "+elegidas.length+" de 3";
  porId("lecturas").appendChild(crearLectura(carta,orden));
+ if(modo===3 && elegidas.length===3){
+  const [pasado,presente,futuro]=elegidas.map(i=>cartas[i]);
+  const tema=porId("tema").value;
+
+  const conclusion=document.createElement("article");
+  conclusion.style.cssText="grid-column:1/-1;background:#20382c;border:1px solid #dfc184;border-radius:14px;padding:24px;margin-top:20px;text-align:left;color:#f7f2e8;";
+
+  const titulo=document.createElement("h2");
+  titulo.textContent="✦ Conclusión de tu tirada ✦";
+  titulo.style.textAlign="center";
+
+  const resumen=document.createElement("p");
+  resumen.textContent="Tu lectura refleja un camino que conecta la influencia de "+pasado.nombre+" con la situación actual representada por "+presente.nombre+". "+futuro.nombre+" señala una posible dirección para avanzar. "+(tema==="general"?presente.consejo:presente[tema])+" De cara al futuro, "+futuro.consejo.charAt(0).toLowerCase()+futuro.consejo.slice(1);
+
+  conclusion.append(titulo,resumen);
+  porId("lecturas").appendChild(conclusion);
+}
  if(elegidas.length===modo){
   porId("tablero").querySelectorAll(".carta").forEach((b,i)=>{
    b.disabled=true;
