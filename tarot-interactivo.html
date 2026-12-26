@@ -28,7 +28,7 @@ main{max-width:1020px;margin:auto}
 .modo[aria-pressed=true]{background:var(--oro);color:var(--fondo);font-weight:bold}
 select{min-height:48px;max-width:100%;padding:10px 34px 10px 13px;border:1px solid #a68d5e;border-radius:10px;background:#172b20;color:var(--crema)}
 .instruccion{color:#e7dfd0;font-size:16px}
-.limite-diario{max-width:680px;margin:12px auto;padding:10px 15px;border:1px solid #9c8455;background:#20382c;border-radius:10px;color:#f5e5c4;font-size:15px;line-height:1.55}
+.limite-diario{max-width:680px;margin:16px auto;padding:15px 20px;border:2px solid #dfc184;background:#e6c88c;border-radius:10px;color:#14251d;font-size:15px;line-height:1.55;box-shadow:0 4px 16px #0003}.limite-diario strong{display:block;font-size:19px;line-height:1.35;margin-bottom:5px}.limite-diario span{display:block}
 .modo:disabled,select:disabled,.boton:disabled{opacity:.68;cursor:default}
 #reiniciar[hidden]{display:none}
 .progreso{color:var(--oro);font-size:15px;min-height:26px;margin:12px auto 3px}
@@ -90,8 +90,8 @@ footer{font-size:13px;color:#d4cbbd;margin:25px auto 0;max-width:710px;line-heig
 </header>
 <main>
  <h2 id="titulo-tirada">Tu carta del día</h2>
+ <div class="limite-diario"><strong>☾ UNA TIRADA GRATUITA AL DÍA ☽</strong><span id="limite-diario" role="status" aria-live="polite">Elige una sola modalidad: carta del día o tirada de tres cartas. Podrás volver a tirar mañana.</span></div>
  <p class="instruccion" id="instruccion">Respira, conecta con tu intuición y elige una carta.</p>
- <p class="limite-diario" id="limite-diario" role="status" aria-live="polite">Una tirada gratuita al día: carta del día o tres cartas.</p>
  <div class="controles">
   <div class="control">
    <span class="control-label" id="modo-label">Tipo de tirada</span>
@@ -1118,7 +1118,7 @@ function controlesDiarios(){
  if(!almacenamientoDisponible){
   nota.textContent="Para realizar tu tirada gratuita, permite el almacenamiento del navegador y vuelve a cargar la página.";
  }else if(!iniciada){
-  nota.textContent="Una tirada gratuita al día: carta del día o tres cartas. Se renueva a medianoche (hora peninsular española).";
+  nota.textContent="Antes de empezar, elige una sola modalidad: carta del día o tirada de tres cartas. Al girar la primera carta comenzará tu única tirada de hoy. Se renueva a medianoche (hora peninsular española).";
  }else if(elegidas.length<modo){
   nota.textContent="Has comenzado tu tirada gratuita de hoy. Completa tus tres cartas; podrás volver a consultar el resultado durante el día.";
  }else{
