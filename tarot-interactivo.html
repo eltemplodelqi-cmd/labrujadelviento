@@ -115,6 +115,13 @@ footer{font-size:13px;color:#d4cbbd;margin:25px auto 0;max-width:710px;line-heig
  <section class="resultados" id="resultado" hidden aria-labelledby="titulo-resultado">
   <h2 id="titulo-resultado">Tu mensaje</h2>
   <div id="lecturas"></div>
+  <aside id="susurro-resultado" aria-labelledby="susurro-titulo" hidden style="max-width:760px;margin:24px auto 8px;padding:24px clamp(15px,4vw,30px);background:#14251d;border:1px solid #dfc184;border-radius:14px;">
+   <h3 id="susurro-titulo" style="font-size:clamp(24px,4vw,30px);margin:0 0 8px;">☾ El Susurro del Viento ☽</h3>
+   <p><strong>¿Quieres profundizar en el mensaje de tus cartas?</strong></p>
+   <p>Por <strong style="color:#dfc184;">3 €</strong>, realizaré personalmente una tirada de una carta para orientarte sobre una pregunta concreta. Recibirás mi interpretación breve y por escrito en el chat privado.</p>
+   <button type="button" class="boton" data-bdv-chat-open style="font-weight:bold;background:#dfc184;color:#14251d;">Consultar con Alejandra · 3 €</button>
+   <p style="font-size:13px;color:#e8d8b8;">Solicita «El Susurro del Viento» en el chat · Todos los días de 15:00 a 19:00 h (hora peninsular).</p>
+  </aside>
  </section>
  <div class="acciones">
   <button class="boton secundario" type="button" id="reiniciar">⟳ Barajar de nuevo</button>
@@ -864,6 +871,7 @@ function actualizarWhatsApp(){
 }
 function actualizarProgreso(){
  const n=elegidas.length;
+ porId("susurro-resultado").hidden=(n!==modo);
  if(modo===1){
   porId("progreso").textContent=n?"Tu carta está revelada.":"Elige una de las cinco cartas";
  }else{
